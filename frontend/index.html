@@ -1,0 +1,78 @@
+<!--
+  作者：王乐
+  建立时间：2026-11-27 14:35:00
+  使用模型：DeepSeek-V4.1-Flash
+  功能名称：知乎新闻 Supabase 取数实践（纯原生 HTML/CSS/JS）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知乎新闻 · Supabase 取数实践</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">知乎<span class="logo-sub">· Supabase 取数实践</span></div>
+      <a class="back-home" href="../index.html">← 返回课程首页</a>
+    </div>
+  </header>
+
+  <!-- Supabase 配置条 -->
+  <div class="cfg-bar">
+    <div class="cfg-row">
+      <span class="cfg-label">Project URL</span>
+      <input class="cfg-input" id="wlUrl" placeholder="https://你的project-ref.supabase.co" />
+    </div>
+    <div class="cfg-row">
+      <span class="cfg-label">anon public key</span>
+      <input class="cfg-input" id="wlKey" placeholder="eyJhbGciOiJIUzI1NiIs..." />
+    </div>
+    <div class="cfg-row">
+      <button class="cfg-btn" onclick="wl_loadAll()">重新拉取</button>
+      <button class="cfg-btn cfg-btn-gray" onclick="wl_resetCfg()">清空配置</button>
+      <span style="color:#999;font-size:12px;">未填则自动使用本地 mock 数据</span>
+    </div>
+    <div class="cfg-warn" id="wlWarn" style="display:none;"></div>
+  </div>
+
+  <!-- 状态条 -->
+  <div class="status-bar">
+    <div class="status-item" id="wlStatus-cat">
+      <span class="status-dot"></span><span>分类</span><span id="wlCount-cat">—</span>
+    </div>
+    <div class="status-item" id="wlStatus-art">
+      <span class="status-dot"></span><span>文章</span><span id="wlCount-art">—</span>
+    </div>
+    <div class="status-item" id="wlStatus-cmt">
+      <span class="status-dot"></span><span>评论</span><span id="wlCount-cmt">—</span>
+    </div>
+  </div>
+
+  <!-- 分类切换 Tabs -->
+  <div class="tabs" id="wlTabs"></div>
+
+  <!-- 文章列表 -->
+  <div class="list" id="wlList">
+    <div class="loading">加载中…</div>
+  </div>
+
+  <!-- 评论弹窗 -->
+  <div class="modal-mask" id="wlModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="wlModalTitle">评论区</div>
+        <button class="modal-close" onclick="wl_closeModal()">×</button>
+      </div>
+      <div class="modal-body" id="wlModalBody"></div>
+    </div>
+  </div>
+
+  <!-- JS（纯原生，无任何第三方库 / CDN） -->
+  <script src="js/main.js"></script>
+</body>
+</html>
