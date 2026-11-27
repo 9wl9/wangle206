@@ -1,0 +1,464 @@
+<!--
+  作者：王乐
+  建立时间：2026-11-27 14:05:00
+  使用模型：DeepSeek-V4.1-Flash
+  功能名称：Supabase 云端数据库取数实践 · 校园三件套
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supabase · 校园三件套取数实践</title>
+  <style>
+    :root {
+      --wl_paper: #fbf8f2;
+      --wl_ink: #2a3238;
+      --wl_ink-2: #55616c;
+      --wl_line: #e6e1d5;
+      --wl_coral: #e07a5f;
+      --wl_teal: #3d5a80;
+      --wl_mint: #81b29a;
+      --wl_sand: #f2cc8f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--wl_paper);
+      color: var(--wl_ink);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.65;
+      padding-bottom: 80px;
+    }
+
+    /* 顶部标题区 */
+    .wl_header {
+      background: linear-gradient(135deg, var(--wl_teal) 0%, #294463 100%);
+      color: #fff;
+      padding: 40px 24px 32px;
+    }
+    .wl_header h1 { font-size: clamp(22px, 5vw, 30px); font-weight: 700; letter-spacing: 2px; }
+    .wl_header p { margin-top: 10px; color: #c8d6e3; font-size: 13px; }
+    .wl_badge {
+      display: inline-block;
+      background: var(--wl_coral);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-left: 8px;
+      vertical-align: middle;
+      letter-spacing: 1px;
+    }
+
+    /* 配置条 */
+    .wl_cfg {
+      background: #fff;
+      border: 1px solid var(--wl_line);
+      border-radius: 10px;
+      margin: -20px 20px 20px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.05);
+    }
+    .wl_cfg-row { display: flex; gap: 10px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+    .wl_cfg label { color: var(--wl_ink-2); min-width: 120px; font-weight: 600; }
+    .wl_cfg input {
+      flex: 1; min-width: 200px;
+      border: 1px solid var(--wl_line);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      background: #fdfbf5;
+    }
+    .wl_cfg button {
+      background: var(--wl_teal);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .wl_cfg button:hover { background: #2c4667; }
+    .wl_cfg .wl_cfg-toggle {
+      background: transparent; color: var(--wl_ink-2);
+      border: 1px dashed var(--wl_line); padding: 4px 10px;
+    }
+    .wl_cfg-warn {
+      background: #fef3cd; color: #856404;
+      border-left: 3px solid var(--wl_sand);
+      padding: 8px 12px; margin-top: 8px;
+      font-size: 12px; border-radius: 4px;
+    }
+
+    /* 状态指示 */
+    .wl_status {
+      display: flex; gap: 14px; justify-content: center;
+      margin: 0 20px 20px;
+      flex-wrap: wrap;
+    }
+    .wl_status-item {
+      background: #fff; border: 1px solid var(--wl_line);
+      border-radius: 20px; padding: 5px 14px;
+      font-size: 12px; display: flex; align-items: center; gap: 6px;
+    }
+    .wl_status-dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; }
+    .wl_status-item.ok .wl_status-dot { background: var(--wl_mint); }
+    .wl_status-item.fail .wl_status-dot { background: var(--wl_coral); }
+    .wl_status-item.mock .wl_status-dot { background: var(--wl_sand); }
+
+    /* Tabs */
+    .wl_tabs {
+      display: flex; gap: 8px; padding: 0 20px;
+      margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .wl_tab {
+      background: #fff; border: 1px solid var(--wl_line);
+      padding: 8px 18px; border-radius: 20px;
+      font-size: 13px; cursor: pointer; color: var(--wl_ink-2);
+      transition: all .2s;
+    }
+    .wl_tab.active {
+      background: var(--wl_teal); color: #fff;
+      border-color: var(--wl_teal);
+    }
+
+    /* 卡片网格 */
+    .wl_grid {
+      display: grid; gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      padding: 0 20px;
+    }
+    .wl_card {
+      background: #fff; border: 1px solid var(--wl_line);
+      border-radius: 12px; padding: 18px 18px 20px;
+      transition: transform .2s, box-shadow .2s;
+      position: relative; overflow: hidden;
+    }
+    .wl_card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+    .wl_card::before {
+      content: ""; position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+    }
+    .wl_courses .wl_card::before { background: var(--wl_teal); }
+    .wl_meals .wl_card::before { background: var(--wl_coral); }
+    .wl_spots .wl_card::before { background: var(--wl_mint); }
+
+    .wl_card h3 { font-size: 16px; margin-bottom: 8px; padding-left: 8px; }
+    .wl_card p { font-size: 12.5px; color: var(--wl_ink-2); padding-left: 8px; margin: 3px 0; }
+    .wl_card .wl_tag {
+      display: inline-block; font-size: 11px;
+      background: var(--wl_paper); color: var(--wl_ink-2);
+      padding: 2px 8px; border-radius: 10px;
+      margin-right: 4px; margin-top: 6px;
+    }
+    .wl_spicy-0 { color: var(--wl_mint); }
+    .wl_spicy-1 { color: var(--wl_sand); }
+    .wl_spicy-2 { color: var(--wl_coral); }
+
+    /* 空状态 */
+    .wl_empty {
+      text-align: center; padding: 40px 20px;
+      color: var(--wl_ink-2); font-size: 13px;
+    }
+    .wl_loading { text-align: center; padding: 20px; color: var(--wl_ink-2); font-size: 13px; }
+
+    /* 返回首页 */
+    .wl_back {
+      position: fixed; right: 16px; bottom: 16px;
+      background: var(--wl_teal); color: #fff;
+      text-decoration: none; border-radius: 50%;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,.2);
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="wl_header">
+    <h1>Supabase · 校园三件套 <span class="wl_badge">王乐 · 24002120206</span></h1>
+    <p>云端数据库取数实践 —— fetch 调 REST 接口，三张表：课程表 / 食堂菜单 / 校园打卡</p>
+  </header>
+
+  <!-- 配置条：填 Supabase 项目信息后点"重新拉取"即可用云端数据 -->
+  <div class="wl_cfg">
+    <div class="wl_cfg-row">
+      <label>Project URL</label>
+      <input id="wlUrl" placeholder="https://wangle.supabase.co" />
+    </div>
+    <div class="wl_cfg-row">
+      <label>anon public key</label>
+      <input id="wlKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." />
+    </div>
+    <div class="wl_cfg-row">
+      <button onclick="wl_loadAll()">重新拉取</button>
+      <button class="wl_cfg-toggle" onclick="wl_resetCfg()">清空配置</button>
+      <span style="color:var(--wl_ink-2);font-size:11px;">未填则自动使用下面本地模拟数据</span>
+    </div>
+    <div id="wlWarn" class="wl_cfg-warn" style="display:none;"></div>
+  </div>
+
+  <!-- 状态指示 -->
+  <div class="wl_status">
+    <div class="wl_status-item" id="wlStatus-courses">
+      <span class="wl_status-dot"></span><span>课程表</span><span id="wlCount-courses">—</span>
+    </div>
+    <div class="wl_status-item" id="wlStatus-meals">
+      <span class="wl_status-dot"></span><span>食堂菜单</span><span id="wlCount-meals">—</span>
+    </div>
+    <div class="wl_status-item" id="wlStatus-spots">
+      <span class="wl_status-dot"></span><span>校园打卡</span><span id="wlCount-spots">—</span>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="wl_tabs">
+    <div class="wl_tab active" onclick="wl_switch('courses')">📚 课程表</div>
+    <div class="wl_tab" onclick="wl_switch('meals')">🍜 食堂菜单</div>
+    <div class="wl_tab" onclick="wl_switch('spots')">📍 校园打卡</div>
+  </div>
+
+  <!-- 卡片区 -->
+  <div id="wlPanel-courses" class="wl_panel wl_courses">
+    <div class="wl_loading">加载中…</div>
+  </div>
+  <div id="wlPanel-meals" class="wl_panel wl_meals" style="display:none;">
+    <div class="wl_loading">加载中…</div>
+  </div>
+  <div id="wlPanel-spots" class="wl_panel wl_spots" style="display:none;">
+    <div class="wl_loading">加载中…</div>
+  </div>
+
+  <!-- 返回首页 -->
+  <a class="wl_back" href="index.html" title="返回课程首页">⌂</a>
+
+<script>
+/* =========================================================
+ * 本地模拟数据 —— 当 Supabase 未配置或接口失败时兜底使用
+ * 三张表、每表 8 条、字段与 SQL 建表语句完全一致
+ * ========================================================= */
+var WL_MOCK = {
+  courses: [
+    { id: 1, name: "高级网页设计", teacher: "李明华", classroom: "教学楼A-301", weekday: 3, period: 2, color: "#3d5a80" },
+    { id: 2, name: "JavaScript 程序设计", teacher: "王晓芳", classroom: "实验楼B-205", weekday: 4, period: 1, color: "#e07a5f" },
+    { id: 3, name: "数据库原理",       teacher: "张伟",   classroom: "教学楼A-402", weekday: 1, period: 3, color: "#81b29a" },
+    { id: 4, name: "计算机网络",       teacher: "陈建国", classroom: "实验楼B-307", weekday: 5, period: 2, color: "#f2cc8f" },
+    { id: 5, name: "操作系统",         teacher: "赵志刚", classroom: "教学楼A-305", weekday: 2, period: 1, color: "#6a4c93" },
+    { id: 6, name: "数据结构",         teacher: "刘红梅", classroom: "实验楼B-103", weekday: 3, period: 4, color: "#1a936f" },
+    { id: 7, name: "软件测试",         teacher: "周海涛", classroom: "教学楼C-201", weekday: 4, period: 3, color: "#e56b6f" },
+    { id: 8, name: "项目实战",         teacher: "孙丽",   classroom: "创新楼-501",   weekday: 5, period: 4, color: "#118ab2" }
+  ],
+  meals: [
+    { id: 1, name: "红烧肉",    canteen: "一食堂 · 2 号窗口", price: 18, spicy: 0, popular: true  },
+    { id: 2, name: "宫保鸡丁",  canteen: "二食堂 · 5 号窗口", price: 16, spicy: 1, popular: true  },
+    { id: 3, name: "麻婆豆腐",  canteen: "一食堂 · 7 号窗口", price: 12, spicy: 2, popular: true  },
+    { id: 4, name: "兰州拉面",  canteen: "三食堂 · 1 号窗口", price: 14, spicy: 1, popular: true  },
+    { id: 5, name: "糖醋排骨",  canteen: "二食堂 · 3 号窗口", price: 20, spicy: 0, popular: false },
+    { id: 6, name: "水煮鱼",    canteen: "一食堂 · 9 号窗口", price: 28, spicy: 2, popular: true  },
+    { id: 7, name: "清炒时蔬",  canteen: "三食堂 · 4 号窗口", price: 8,  spicy: 0, popular: false },
+    { id: 8, name: "酸辣汤",    canteen: "二食堂 · 8 号窗口", price: 10, spicy: 2, popular: false }
+  ],
+  spots: [
+    { id: 1, name: "图书馆三楼自习区", type: "学习", location: "图书馆 · 3F 东侧",   rating: 4.8, note: "人少安静，靠窗有阳光" },
+    { id: 2, name: "老操场看台",       type: "放松", location: "老操场 · 西看台",     rating: 4.3, note: "夏天傍晚吹风舒服" },
+    { id: 3, name: "咖啡陪你",         type: "美食", location: "北门出去 50 米",     rating: 4.5, note: "芝士蛋糕超好吃" },
+    { id: 4, name: "计算机学院机房",   type: "学习", location: "实验楼 B-205",       rating: 4.0, note: "免费电脑，有网" },
+    { id: 5, name: "樱花大道",         type: "打卡", location: "东门主干道",         rating: 4.9, note: "三月底盛开，必拍" },
+    { id: 6, name: "快递驿站",         type: "生活", location: "菜鸟驿站 · 南门",   rating: 3.8, note: "排队有时候久" },
+    { id: 7, name: "体育馆",           type: "运动", location: "体育馆 · 1F",       rating: 4.4, note: "羽毛球要提前约" },
+    { id: 8, name: "湖边长椅",         type: "放松", location: "明理湖 · 南岸",     rating: 4.7, note: "喂鸭子好去处" }
+  ]
+};
+
+/* =========================================================
+ * 从 localStorage 读取已保存的 Supabase 配置
+ * ========================================================= */
+function wl_getCfg() {
+  var saved = localStorage.getItem("wl_supabase_cfg");
+  if (saved) {
+    try { return JSON.parse(saved); } catch (e) { return null; }
+  }
+  return null;
+}
+
+/* =========================================================
+ * 把当前输入框里的 URL / Key 保存到 localStorage
+ * ========================================================= */
+function wl_saveCfg() {
+  var url = document.getElementById("wlUrl").value.trim();
+  var key = document.getElementById("wlKey").value.trim();
+  if (url && key) {
+    localStorage.setItem("wl_supabase_cfg", JSON.stringify({ url: url, key: key }));
+  }
+}
+
+/* =========================================================
+ * 清空配置 + localStorage，重新按 mock 加载
+ * ========================================================= */
+function wl_resetCfg() {
+  document.getElementById("wlUrl").value = "";
+  document.getElementById("wlKey").value = "";
+  localStorage.removeItem("wl_supabase_cfg");
+  document.getElementById("wlWarn").style.display = "none";
+  wl_loadAll();
+}
+
+/* =========================================================
+ * 加载单个表：优先 Supabase REST 接口，失败则回退 mock
+ * table: "wl_courses" / "wl_meals" / "wl_spots"
+ * key:   "courses"   / "meals"   / "spots"（对应 WL_MOCK 的 key 和 UI 面板 id）
+ * ========================================================= */
+function wl_fetchTable(table, key) {
+  var cfg = wl_getCfg();
+  // 同步输入框（让用户能看到当前使用的配置）
+  document.getElementById("wlUrl").value = cfg ? cfg.url : "";
+  document.getElementById("wlKey").value = cfg ? cfg.key : "";
+
+  if (cfg && cfg.url && cfg.key) {
+    // 去掉末尾斜杠，拼 REST 路径
+    var base = cfg.url.replace(/\/$/, "");
+    var apiUrl = base + "/rest/v1/" + table + "?select=*";
+    return fetch(apiUrl, {
+      headers: {
+        "apikey": cfg.key,
+        "Authorization": "Bearer " + cfg.key
+      }
+    })
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      if (!Array.isArray(data)) throw new Error("返回不是数组");
+      return { data: data, source: "supabase" };
+    })
+    .catch(function (err) {
+      console.warn("[Supabase] " + table + " 拉取失败，回退 mock:", err.message);
+      return { data: WL_MOCK[key], source: "mock", error: err.message };
+    });
+  } else {
+    // 没配 Supabase，直接用 mock
+    return Promise.resolve({ data: WL_MOCK[key], source: "mock", error: null });
+  }
+}
+
+/* =========================================================
+ * 一次性拉三张表，渲染
+ * ========================================================= */
+function wl_loadAll() {
+  wl_saveCfg();
+  document.getElementById("wlWarn").style.display = "none";
+
+  Promise.all([
+    wl_fetchTable("wl_courses", "courses"),
+    wl_fetchTable("wl_meals",   "meals"),
+    wl_fetchTable("wl_spots",   "spots")
+  ])
+  .then(function (results) {
+    var anyMock = results.some(function (r) { return r.source === "mock"; });
+    if (anyMock) {
+      document.getElementById("wlWarn").style.display = "block";
+      document.getElementById("wlWarn").innerHTML =
+        "⚠️ 当前使用 <b>本地模拟数据</b>。要接 Supabase 云端：打开 Supabase 项目 → Settings → API → 把 <b>Project URL</b> 和 <b>anon public key</b> 填到上方，点「重新拉取」。";
+    }
+    wl_render("courses", results[0]);
+    wl_render("meals",   results[1]);
+    wl_render("spots",   results[2]);
+  });
+}
+
+/* =========================================================
+ * 渲染一个面板的卡片，同时更新状态条
+ * ========================================================= */
+function wl_render(key, result) {
+  var panel = document.getElementById("wlPanel-" + key);
+  var statusEl = document.getElementById("wlStatus-" + key);
+  var countEl = document.getElementById("wlCount-" + key);
+
+  if (!result.data || result.data.length === 0) {
+    panel.innerHTML = '<div class="wl_empty">暂无数据</div>';
+    statusEl.className = "wl_status-item fail";
+    countEl.textContent = "0 条";
+    return;
+  }
+
+  statusEl.className = "wl_status-item " + (result.source === "supabase" ? "ok" : "mock");
+  statusEl.title = result.source === "supabase" ? "Supabase 云端" : "本地 mock 数据";
+  countEl.textContent = result.data.length + " 条 · " + (result.source === "supabase" ? "云端" : "mock");
+
+  var html = result.data.map(function (row) {
+    switch (key) {
+      case "courses": return wl_cardCourse(row);
+      case "meals":   return wl_cardMeal(row);
+      case "spots":   return wl_cardSpot(row);
+      default: return "";
+    }
+  }).join("");
+
+  panel.innerHTML = '<div class="wl_grid">' + html + '</div>';
+}
+
+/* =========================================================
+ * 单张课程卡片渲染（星期 + 节次 + 颜色标签）
+ * ========================================================= */
+function wl_cardCourse(r) {
+  var weekMap = ["", "一", "二", "三", "四", "五", "六", "日"];
+  return '<div class="wl_card" style="border-left:4px solid ' + (r.color || "#3d5a80") + '">' +
+    '<h3>📘 ' + (r.name || "") + '</h3>' +
+    '<p>👨‍🏫 ' + (r.teacher || "") + '</p>' +
+    '<p>📍 ' + (r.classroom || "") + '</p>' +
+    '<span class="wl_tag">周' + (weekMap[r.weekday] || "?") + '</span>' +
+    '<span class="wl_tag">第' + (r.period || "?") + '节</span>' +
+  '</div>';
+}
+
+/* =========================================================
+ * 单张食堂卡片（辣度三档 + 招牌标记）
+ * ========================================================= */
+function wl_cardMeal(r) {
+  var spicyTxt = ["不辣", "微辣", "中辣"][r.spicy] || "?";
+  var spicyCls = "wl_spicy-" + (r.spicy || 0);
+  return '<div class="wl_card">' +
+    '<h3>🍜 ' + (r.name || "") + (r.popular ? ' <span style="color:#e07a5f;font-size:12px;">🔥招牌</span>' : '') + '</h3>' +
+    '<p>🏪 ' + (r.canteen || "") + '</p>' +
+    '<p style="color:#e07a5f;font-weight:600;">¥' + (r.price ?? "?") + '</p>' +
+    '<span class="wl_tag ' + spicyCls + '">🌶 ' + spicyTxt + '</span>' +
+  '</div>';
+}
+
+/* =========================================================
+ * 单张打卡卡片（评分 + 类型 + 备注）
+ * ========================================================= */
+function wl_cardSpot(r) {
+  var stars = "★".repeat(Math.round(r.rating || 0)) + "☆".repeat(5 - Math.round(r.rating || 0));
+  return '<div class="wl_card">' +
+    '<h3>📍 ' + (r.name || "") + '</h3>' +
+    '<p>🏷 ' + (r.type || "") + '</p>' +
+    '<p>🗺 ' + (r.location || "") + '</p>' +
+    '<p style="color:#f2cc8f;">' + stars + ' ' + (r.rating || "") + '</p>' +
+    '<p style="color:#888;font-style:italic;">「' + (r.note || "") + '」</p>' +
+  '</div>';
+}
+
+/* =========================================================
+ * 切换 Tab
+ * ========================================================= */
+function wl_switch(key) {
+  var tabs = document.querySelectorAll(".wl_tab");
+  var panels = document.querySelectorAll(".wl_panel");
+  tabs.forEach(function (t) { t.classList.remove("active"); });
+  panels.forEach(function (p) { p.style.display = "none"; });
+
+  var idx = { courses: 0, meals: 1, spots: 2 }[key];
+  tabs[idx].classList.add("active");
+  document.getElementById("wlPanel-" + key).style.display = "block";
+}
+
+/* 页面加载时自动尝试拉一次（有配置用云端，没配置用 mock） */
+wl_loadAll();
+</script>
+</body>
+</html>
