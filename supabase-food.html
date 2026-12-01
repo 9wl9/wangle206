@@ -117,6 +117,54 @@
   var wl_SUPABASE_URL = 'https://XXXX.supabase.co'; // TODO: 换成你的 Project URL
   var wl_SUPABASE_ANON_KEY = 'eyJhbGciOi...';       // TODO: 换成你的 anon public key
 
+  // ===== 本地演示数据（未配置 Supabase 或接口失败时兜底）=====
+  var wl_MOCK = {
+    cuisines: [
+      { id: 'c1', name: '川菜', region: '四川', description: '麻辣鲜香，一菜一格，百菜百味' },
+      { id: 'c2', name: '粤菜', region: '广东', description: '清而不淡，鲜而不俗，讲究原汁原味' },
+      { id: 'c3', name: '鲁菜', region: '山东', description: '咸鲜为主，火候精湛，孔府菜代表' },
+      { id: 'c4', name: '苏菜', region: '江苏', description: '清淡平和，刀工精细，松鼠鳜鱼闻名' },
+      { id: 'c5', name: '浙菜', region: '浙江', description: '清爽鲜嫩，西湖醋鱼、东坡肉皆出自此' },
+      { id: 'c6', name: '闽菜', region: '福建', description: '善制汤菜，佛跳墙是招牌' },
+      { id: 'c7', name: '湘菜', region: '湖南', description: '香辣浓郁，剁椒鱼头声名远播' },
+      { id: 'c8', name: '徽菜', region: '安徽', description: '重油重色，火腿炖甲鱼、臭鳜鱼见长' }
+    ],
+    dishes: [
+      { id: 'd1', cuisine_id: 'c1', name: '麻婆豆腐', flavor: '麻辣', price: 28 },
+      { id: 'd2', cuisine_id: 'c2', name: '白切鸡', flavor: '清淡鲜嫩', price: 58 },
+      { id: 'd3', cuisine_id: 'c3', name: '糖醋鲤鱼', flavor: '酸甜', price: 68 },
+      { id: 'd4', cuisine_id: 'c4', name: '松鼠鳜鱼', flavor: '酸甜酥脆', price: 98 },
+      { id: 'd5', cuisine_id: 'c5', name: '西湖醋鱼', flavor: '酸甜鲜嫩', price: 78 },
+      { id: 'd6', cuisine_id: 'c6', name: '佛跳墙', flavor: '鲜香浓郁', price: 188 },
+      { id: 'd7', cuisine_id: 'c7', name: '剁椒鱼头', flavor: '香辣', price: 88 },
+      { id: 'd8', cuisine_id: 'c8', name: '臭鳜鱼', flavor: '咸鲜微辣', price: 108 }
+    ],
+    reviews: [
+      { id: 'r1', dish_id: 'd1', author: '老王', rating: 5, content: '麻辣过瘾，下饭神器！' },
+      { id: 'r2', dish_id: 'd2', author: '小陈', rating: 4, content: '皮爽肉滑，蘸姜葱酱一绝。' },
+      { id: 'r3', dish_id: 'd3', author: '阿强', rating: 4, content: '外酥里嫩，酸甜汁调得刚刚好。' },
+      { id: 'r4', dish_id: 'd4', author: '丽丽', rating: 5, content: '造型漂亮，刀工名不虚传。' },
+      { id: 'r5', dish_id: 'd5', author: '大伟', rating: 4, content: '鱼肉嫩滑，醋香很开胃。' },
+      { id: 'r6', dish_id: 'd6', author: '美美', rating: 5, content: '汤头浓郁，料足味正！' },
+      { id: 'r7', dish_id: 'd7', author: '小刘', rating: 4, content: '鱼头鲜嫩，辣得痛快。' },
+      { id: 'r8', dish_id: 'd8', author: '老赵', rating: 5, content: '闻着臭吃着香，越吃越上头。' }
+    ]
+  };
+
+  // 判断是否已配置真实的 Supabase 地址与 key
+  function wl_isConfigured() {
+    return wl_SUPABASE_URL.indexOf('XXXX') === -1 && wl_SUPABASE_ANON_KEY.indexOf('...') === -1;
+  }
+
+  // 更新页面顶部提示条：显示当前数据来源
+  function wl_showSourceTip(wl_text, wl_isWarn) {
+    var wl_cfg = document.querySelector('.wl-config');
+    if (wl_cfg) {
+      wl_cfg.innerHTML = wl_text;
+      wl_cfg.style.borderColor = wl_isWarn ? '#e74c3c' : '#e0a872';
+    }
+  }
+
   // 封装对 Supabase REST 接口的 GET 请求
   function wl_fetchTable(wl_table) {
     return fetch(wl_SUPABASE_URL + '/rest/v1/' + wl_table, {
@@ -188,21 +236,28 @@
       '共 ' + wl_cuisines.length + ' 个菜系 · ' + wl_dishes.length + ' 道菜品 · ' + wl_reviews.length + ' 条评价';
   }
 
-  // 显示错误提示（接口不通 / 未配置）
-  function wl_showError(wl_err) {
-    var wl_list = document.getElementById('wlList');
-    wl_list.innerHTML = '<div class="wl-error">❌ ' + String(wl_err && wl_err.message || wl_err) +
-      '\n\n可能原因：\n1. 还没改脚本里的 wl_SUPABASE_URL 和 wl_SUPABASE_ANON_KEY\n2. 免费项目 7 天不活跃被暂停（去 Dashboard 点恢复）\n3. 表还没建（先运行 db/supabase-food.sql）</div>';
+  // 加载并渲染数据：未配置用本地演示数据，配置后 fetch（失败回退演示数据）
+  function wl_load() {
+    if (!wl_isConfigured()) {
+      wl_render(wl_MOCK.cuisines, wl_MOCK.dishes, wl_MOCK.reviews);
+      wl_showSourceTip('当前为<b>本地演示数据</b>（尚未配置 Supabase）。配置后自动切换真实数据：改脚本里的 <code>wl_SUPABASE_URL</code> 和 <code>wl_SUPABASE_ANON_KEY</code>，并在 SQL Editor 运行 <code>db/supabase-food.sql</code>。', false);
+      return;
+    }
+    Promise.all([
+      wl_fetchTable('cuisines'),
+      wl_fetchTable('dishes'),
+      wl_fetchTable('reviews')
+    ]).then(function (wl_rs) {
+      wl_render(wl_rs[0], wl_rs[1], wl_rs[2]);
+      wl_showSourceTip('✅ 数据来自 Supabase 云端数据库（真实接口）。', false);
+    }).catch(function (wl_err) {
+      wl_render(wl_MOCK.cuisines, wl_MOCK.dishes, wl_MOCK.reviews);
+      wl_showSourceTip('⚠️ 接口请求失败，已回退本地演示数据。原因：' + String(wl_err && wl_err.message || wl_err), true);
+    });
   }
 
-  // 页面加载后并发拉取三张表并渲染
-  Promise.all([
-    wl_fetchTable('cuisines'),
-    wl_fetchTable('dishes'),
-    wl_fetchTable('reviews')
-  ]).then(function (wl_rs) {
-    wl_render(wl_rs[0], wl_rs[1], wl_rs[2]);
-  }).catch(wl_showError);
+  // 页面加载后开始取数并渲染
+  wl_load();
 </script>
 </body>
 </html>
