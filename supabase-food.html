@@ -1,0 +1,208 @@
+<!--
+  作者：王乐
+  建立时间：2026-12-01 18:58:21
+  使用模型：DeepSeek-V4-Pro
+  功能名称：中华美食云端数据库（Supabase REST 取数渲染卡片）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中华美食 · Supabase 云端数据库</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    background: linear-gradient(160deg, #fff7ec 0%, #ffe4d6 100%);
+    min-height: 100vh;
+    padding: 36px 20px 60px;
+    color: #3a2c22;
+  }
+  .wl-wrap { max-width: 1120px; margin: 0 auto; }
+
+  .wl-back {
+    display: inline-block; margin-bottom: 20px;
+    color: #c0392b; text-decoration: none; font-size: 14px;
+  }
+  .wl-back:hover { text-decoration: underline; }
+
+  .wl-head { text-align: center; margin-bottom: 10px; }
+  .wl-head h1 { font-size: 32px; letter-spacing: 4px; color: #b03a2e; margin-bottom: 10px; }
+  .wl-head p { font-size: 14px; color: #8a7265; }
+
+  .wl-config {
+    max-width: 760px; margin: 16px auto 24px;
+    background: #fff3e0; border: 1px dashed #e0a872;
+    border-radius: 10px; padding: 14px 18px;
+    font-size: 13px; line-height: 1.8; color: #8a5a2a;
+  }
+  .wl-config code {
+    background: #fde8d0; padding: 1px 6px; border-radius: 4px;
+    font-family: Consolas, monospace; color: #c0392b;
+  }
+
+  .wl-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .wl-card {
+    background: #fff; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 6px 18px rgba(176, 58, 46, 0.10);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .wl-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(176, 58, 46, 0.18); }
+
+  .wl-card-head {
+    background: linear-gradient(135deg, #b03a2e, #d35400);
+    color: #fff; padding: 16px 18px;
+  }
+  .wl-card-head h2 { font-size: 20px; letter-spacing: 2px; }
+  .wl-card-head .wl-region { font-size: 12px; opacity: .85; margin-top: 3px; }
+  .wl-card-head .wl-desc { font-size: 12px; opacity: .9; margin-top: 6px; line-height: 1.6; }
+
+  .wl-card-body { padding: 14px 18px 18px; }
+
+  .wl-dish {
+    border-bottom: 1px solid #f3e4d8; padding: 10px 0;
+  }
+  .wl-dish-name { font-size: 17px; font-weight: bold; color: #3a2c22; }
+  .wl-dish-meta { font-size: 13px; color: #a3806a; margin-top: 4px; }
+  .wl-dish-price { color: #c0392b; font-weight: bold; font-size: 15px; }
+
+  .wl-review { margin-top: 10px; background: #fdf6ef; border-radius: 8px; padding: 10px 12px; }
+  .wl-review-top { display: flex; align-items: center; gap: 8px; }
+  .wl-review-author { font-size: 13px; font-weight: bold; color: #6b4f3a; }
+  .wl-review-star { color: #f39c12; font-size: 14px; letter-spacing: 1px; }
+  .wl-review-content { font-size: 13px; color: #8a7265; margin-top: 5px; line-height: 1.6; }
+
+  .wl-empty {
+    grid-column: 1 / -1; text-align: center;
+    color: #a3806a; padding: 60px 20px; font-size: 15px;
+  }
+  .wl-error {
+    grid-column: 1 / -1; text-align: left;
+    background: #fdecea; border: 1px solid #e74c3c; color: #c0392b;
+    border-radius: 10px; padding: 16px 18px; font-size: 13px; line-height: 1.8;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  .wl-count { text-align: center; color: #8a7265; font-size: 13px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wl-wrap">
+  <a class="wl-back" href="index.html">← 返回首页</a>
+
+  <header class="wl-head">
+    <h1>中华美食 · 云端数据库</h1>
+    <p>三张关联表：菜系 → 菜品 → 评价，通过 Supabase REST 接口实时取数</p>
+  </header>
+
+  <div class="wl-config">
+    使用前请在页面底部 <code>&lt;script&gt;</code> 里改两个值：<br>
+    ① <code>wl_SUPABASE_URL</code> → 你的 Project URL（<code>https://XXXX.supabase.co</code>）<br>
+    ② <code>wl_SUPABASE_ANON_KEY</code> → Dashboard → Settings → API 里的 <code>anon public</code> key<br>
+    建表脚本见 <code>db/supabase-food.sql</code>（粘到 SQL Editor 运行）。
+  </div>
+
+  <div class="wl-grid" id="wlList">
+    <div class="wl-empty">加载中……</div>
+  </div>
+
+  <div class="wl-count" id="wlCount"></div>
+</div>
+
+<script>
+  // ===== 配置区：改这里 =====
+  var wl_SUPABASE_URL = 'https://XXXX.supabase.co'; // TODO: 换成你的 Project URL
+  var wl_SUPABASE_ANON_KEY = 'eyJhbGciOi...';       // TODO: 换成你的 anon public key
+
+  // 封装对 Supabase REST 接口的 GET 请求
+  function wl_fetchTable(wl_table) {
+    return fetch(wl_SUPABASE_URL + '/rest/v1/' + wl_table, {
+      headers: {
+        'apikey': wl_SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + wl_SUPABASE_ANON_KEY
+      }
+    }).then(function (wl_res) {
+      if (!wl_res.ok) {
+        throw new Error('接口 /' + wl_table + ' 返回 ' + wl_res.status + '：请检查 URL / anon key 是否正确，或项目是否被暂停。');
+      }
+      return wl_res.json();
+    });
+  }
+
+  // 把数字评分转成 ★☆ 字符串
+  function wl_star(wl_n) {
+    var wl_s = '';
+    for (var wl_i = 0; wl_i < wl_n; wl_i++) { wl_s += '★'; }
+    for (var wl_j = wl_n; wl_j < 5; wl_j++) { wl_s += '☆'; }
+    return wl_s;
+  }
+
+  // 渲染单条评价的 HTML
+  function wl_reviewHtml(wl_r) {
+    return '<div class="wl-review">' +
+      '<div class="wl-review-top">' +
+        '<span class="wl-review-author">' + wl_r.author + '</span>' +
+        '<span class="wl-review-star">' + wl_star(wl_r.rating) + '</span>' +
+      '</div>' +
+      '<div class="wl-review-content">' + wl_r.content + '</div>' +
+    '</div>';
+  }
+
+  // 渲染单个菜系的卡片
+  function wl_cuisineCard(wl_c, wl_dishes, wl_reviews) {
+    var wl_ds = wl_dishes.filter(function (wl_d) { return wl_d.cuisine_id === wl_c.id; });
+    var wl_body = '';
+    wl_ds.forEach(function (wl_d) {
+      var wl_price = (typeof wl_d.price === 'number') ? wl_d.price.toFixed(2) : wl_d.price;
+      wl_body += '<div class="wl-dish">' +
+        '<div class="wl-dish-name">' + wl_d.name + ' <span class="wl-dish-price">¥' + wl_price + '</span></div>' +
+        '<div class="wl-dish-meta">口味：' + (wl_d.flavor || '—') + '</div>';
+      var wl_rv = wl_reviews.filter(function (wl_r) { return wl_r.dish_id === wl_d.id; });
+      wl_rv.forEach(function (wl_r) { wl_body += wl_reviewHtml(wl_r); });
+      wl_body += '</div>';
+    });
+    return '<article class="wl-card">' +
+      '<div class="wl-card-head">' +
+        '<h2>' + wl_c.name + '</h2>' +
+        '<div class="wl-region">' + wl_c.region + '</div>' +
+        '<div class="wl-desc">' + (wl_c.description || '') + '</div>' +
+      '</div>' +
+      '<div class="wl-card-body">' + wl_body + '</div>' +
+    '</article>';
+  }
+
+  // 将三张表按主外键关联后整体渲染
+  function wl_render(wl_cuisines, wl_dishes, wl_reviews) {
+    var wl_list = document.getElementById('wlList');
+    if (!wl_cuisines.length) {
+      wl_list.innerHTML = '<div class="wl-empty">数据库里还没有数据，请先到 SQL Editor 运行 db/supabase-food.sql。</div>';
+      return;
+    }
+    wl_list.innerHTML = wl_cuisines.map(function (wl_c) {
+      return wl_cuisineCard(wl_c, wl_dishes, wl_reviews);
+    }).join('');
+    document.getElementById('wlCount').textContent =
+      '共 ' + wl_cuisines.length + ' 个菜系 · ' + wl_dishes.length + ' 道菜品 · ' + wl_reviews.length + ' 条评价';
+  }
+
+  // 显示错误提示（接口不通 / 未配置）
+  function wl_showError(wl_err) {
+    var wl_list = document.getElementById('wlList');
+    wl_list.innerHTML = '<div class="wl-error">❌ ' + String(wl_err && wl_err.message || wl_err) +
+      '\n\n可能原因：\n1. 还没改脚本里的 wl_SUPABASE_URL 和 wl_SUPABASE_ANON_KEY\n2. 免费项目 7 天不活跃被暂停（去 Dashboard 点恢复）\n3. 表还没建（先运行 db/supabase-food.sql）</div>';
+  }
+
+  // 页面加载后并发拉取三张表并渲染
+  Promise.all([
+    wl_fetchTable('cuisines'),
+    wl_fetchTable('dishes'),
+    wl_fetchTable('reviews')
+  ]).then(function (wl_rs) {
+    wl_render(wl_rs[0], wl_rs[1], wl_rs[2]);
+  }).catch(wl_showError);
+</script>
+</body>
+</html>
