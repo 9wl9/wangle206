@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：王乐 学号：24002120206 日期：2026-11-27 -->
+<head>
+  <script src="js/wang-access.js"></script>
+  <meta charset="UTF-8">
+  <script src="js/wang-theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="可画 Canva 移动版首页高仿真还原。">
+  <!-- 学号：24002120206 姓名：王乐 -->
+  <title>可画 · 首页 | 24002120206 王乐</title>
+  <link rel="stylesheet" href="css/wangle.css">
+</head>
+<body class="wang-home-page">
+  <!-- 顶栏：只有汉堡菜单 -->
+  <header style="display:flex;align-items:center;padding:14px 20px;">
+    <button type="button" aria-label="菜单" style="font-size:24px;color:var(--wang-text);background:none;border:none;">☰</button>
+  </header>
+
+  <!-- Hero 大标题 -->
+  <section class="wang-home-hero">
+    <h1>开启你的设计之旅 <span class="wang-hero-emoji">🤩</span></h1>
+  </section>
+
+  <main style="padding:20px 20px 100px;">
+    <section class="wang-hero-carousel" id="wang-hero-carousel" aria-label="设计灵感轮播">
+      <img data-carousel-image src="images/photo-1018.jpg" alt="阳光下的山林与湖泊，为设计提供自然配色灵感">
+      <span class="wang-carousel-label" data-carousel-label>本周灵感 · 自然与留白</span>
+      <button class="wang-carousel-toggle" type="button" data-carousel-toggle aria-label="暂停自动轮播">Ⅱ</button>
+      <div class="wang-carousel-controls">
+        <button type="button" data-carousel-prev aria-label="上一张">‹</button>
+        <div class="wang-carousel-dots" aria-label="选择灵感图片">
+          <button type="button" data-carousel-dot="0" aria-label="第 1 张" aria-pressed="true"></button>
+          <button type="button" data-carousel-dot="1" aria-label="第 2 张" aria-pressed="false"></button>
+          <button type="button" data-carousel-dot="2" aria-label="第 3 张" aria-pressed="false"></button>
+        </div>
+        <button type="button" data-carousel-next aria-label="下一张">›</button>
+      </div>
+    </section>
+
+    <!-- 创建空白设计 -->
+    <section style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+        <h2 style="font-size:19px;font-weight:800;">创建空白设计</h2>
+        <a href="templates.html" style="font-size:13px;color:var(--wang-text-2);font-weight:500;">更多设计类型 ›</a>
+      </div>
+      <div class="wang-create-circles">
+        <a class="wang-create-circle" href="templates.html">
+          <span class="wang-circle-icon" style="background:#fff;color:var(--wang-purple);border:1px solid var(--wang-border);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="16" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <small>模板</small>
+        </a>
+        <a class="wang-create-circle" href="editor.html?blank=1&amp;preset=xiaohongshu">
+          <span class="wang-circle-icon" style="background:#f5474d;font-size:13px;font-weight:800;letter-spacing:-1px;">小红书</span>
+          <small>小红书物料</small>
+        </a>
+        <a class="wang-create-circle" href="editor.html?blank=1&amp;preset=wechat">
+          <span class="wang-circle-icon" style="background:#22c55e;display:flex;align-items:center;justify-content:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M8.5 4C4.9 4 2 6.7 2 10c0 1.8.9 3.4 2.3 4.5L3.8 17l2.5-1.3c.7.2 1.4.3 2.2.3h.5A5.5 5.5 0 0 1 9 14c0-3.3 3-6 6.7-6h.6C15.6 5.3 12.3 4 8.5 4zm-2 3.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm4 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM15.5 10c-3 0-5.5 2.1-5.5 4.8s2.5 4.7 5.5 4.7c.6 0 1.2-.1 1.7-.2l2 1-.5-1.6c1.3-.8 2.3-2.2 2.3-3.9 0-2.7-2.5-4.8-5.5-4.8zm-1.8 2.8a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm3.6 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/></svg>
+          </span>
+          <small>微信物料</small>
+        </a>
+        <a class="wang-create-circle" href="editor.html?blank=1&amp;preset=print">
+          <span class="wang-circle-icon" style="background:#7047eb;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+          </span>
+          <small>平面印刷</small>
+        </a>
+        <a class="wang-create-circle" href="editor.html?blank=1&amp;preset=promotion">
+          <span class="wang-circle-icon" style="background:#14b8a6;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+          </span>
+          <small>商业推广</small>
+        </a>
+      </div>
+    </section>
+
+    <!-- 智能工具 -->
+    <section style="margin-bottom:24px;">
+      <h2 style="font-size:19px;font-weight:800;margin-bottom:14px;">智能工具</h2>
+      <div class="wang-smart-tools">
+        <a class="wang-smart-tool" href="ai.html?mode=design"><span class="wang-smart-icon">✳</span><small>AI设计</small></a>
+        <a class="wang-smart-tool" href="ai.html?mode=material"><span class="wang-smart-icon">✂</span><small>素材建议</small></a>
+        <a class="wang-smart-tool" href="editor.html?panel=image"><span class="wang-smart-icon">🩹</span><small>上传照片</small></a>
+        <a class="wang-smart-tool" href="editor.html?panel=size"><span class="wang-smart-icon">⤢</span><small>调整尺寸</small></a>
+        <a class="wang-smart-tool" href="editor.html?panel=text"><span class="wang-smart-icon" style="font-family:Georgia,serif;font-style:italic;font-size:22px;">Ff</span><small>文字特效</small></a>
+        <a class="wang-smart-tool" href="ai.html?mode=copy"><span class="wang-smart-icon">✦</span><small>文案建议</small></a>
+        <a class="wang-smart-tool" href="templates.html"><span class="wang-smart-icon">🖼</span><small>模板灵感</small></a>
+        <a class="wang-smart-tool" href="editor.html?panel=shape"><span class="wang-smart-icon">↗</span><small>图形元素</small></a>
+        <a class="wang-smart-tool" href="brand.html"><span class="wang-smart-icon">✨</span><small>品牌配色</small></a>
+        <a class="wang-smart-tool" href="editor.html?panel=background"><span class="wang-smart-icon">▨</span><small>更换背景</small></a>
+        <a class="wang-smart-tool" href="assets.html"><span class="wang-smart-icon">✴</span><small>素材图库</small></a>
+        <a class="wang-smart-tool" href="export.html"><span class="wang-smart-icon">↓</span><small>作品导出</small></a>
+      </div>
+    </section>
+
+    <!-- 固定内容：上方标题、轮播配置与工具入口；接口内容：下方已发布模板。 -->
+    <section class="wang-home-featured" aria-labelledby="wang-featured-title">
+      <div class="wang-works-heading"><h2 id="wang-featured-title">精选模板</h2><a href="templates.html">查看全部 ›</a></div>
+      <div class="wang-library-grid" data-home-library aria-busy="true"><p>正在读取模板…</p></div>
+      <div class="wang-home-library-actions"><p data-home-library-status role="status" aria-live="polite"></p><button type="button" class="wang-btn-outline" data-home-library-refresh>刷新模板</button></div>
+      <noscript><p>请启用JavaScript以浏览精选模板，或使用上方入口开始设计。</p></noscript>
+    </section>
+  </main>
+
+  <!-- 侧滑抽屉 -->
+  <div id="wang-drawer">
+    <div class="wang-drawer-mask" data-close-drawer></div>
+    <aside class="wang-drawer-panel">
+      <header style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #eee;">
+        <button data-close-drawer style="background:none;border:none;font-size:22px;">←</button>
+        <h2 style="font-size:20px;font-weight:800;">项目</h2>
+      </header>
+      <div style="padding:8px 0;">
+        <a href="works.html" class="wang-drawer-item">
+          <span class="wang-drawer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></span>
+          <div style="flex:1;"><strong>所有项目</strong><small>你有权限访问的所有内容</small></div>
+          <span style="color:#7047eb;font-size:18px;">✓</span>
+        </a>
+        <a href="editor.html" class="wang-drawer-item">
+          <span class="wang-drawer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div style="flex:1;"><strong>继续编辑</strong><small>打开当前浏览器的画布草稿</small></div>
+        </a>
+        <a href="my.html" class="wang-drawer-item">
+          <span class="wang-drawer-icon" style="background:#efe9fe;color:#7047eb;font-size:14px;font-weight:700;">乐</span>
+          <div style="flex:1;"><strong>我的账号</strong><small>管理个人资料与创作偏好</small></div>
+        </a>
+        <a href="templates.html" class="wang-drawer-item">
+          <span class="wang-drawer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.2 1 6-5.4-2.9-5.4 2.9 1-6L5.2 9.4l6.1-.9z"/></svg></span>
+          <div style="flex:1;"><strong>模板库</strong><small>浏览分类、筛选模板</small></div>
+        </a>
+        <a href="assets.html" class="wang-drawer-item">
+          <span class="wang-drawer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5a4.5 4.5 0 0 1 5 4.5"/></svg></span>
+          <div style="flex:1;"><strong>素材库</strong><small>浏览可用于设计的项目图片</small></div>
+        </a>
+        <a href="course.html" class="wang-drawer-item">
+          <span class="wang-drawer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+          <div style="flex:1;"><strong>课堂目录</strong><small>查看页面导航与课程练习</small></div>
+        </a>
+        <a href="export.html" class="wang-drawer-item">
+          <span class="wang-drawer-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 19.5"/></svg></span>
+          <div style="flex:1;"><strong>作品导出</strong><small>下载 PNG、JPG、PDF 或 SVG</small></div>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // 抽屉开关
+    document.querySelector('button[aria-label="菜单"]').addEventListener('click', function() {
+      document.getElementById('wang-drawer').classList.add('wang-open');
+    });
+    document.querySelectorAll('[data-close-drawer]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        document.getElementById('wang-drawer').classList.remove('wang-open');
+      });
+    });
+  </script>
+  <script src="js/wang-service.js" defer></script>
+  <script src="js/wang-nav.js" defer></script>
+  <script src="js/wang-carousel.js" defer></script>
+  <script src="js/wang-home-library.js" defer></script>
+<footer class="wang-site-footer">可画风格设计练习 · 王乐 · 24002120206</footer></body>
+</html>

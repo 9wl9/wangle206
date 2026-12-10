@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+  <script src="js/wang-access.js"></script><meta charset="UTF-8"><script src="js/wang-theme.js"></script><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<!-- 姓名：王乐 学号：24002120206 日期：2026-11-27 --><meta name="description" content="可画风格设计网站 · 创建账号"><title>创建账号 · 可画</title><link rel="stylesheet" href="css/wangle.css"></head>
+<body class="wang-auth-page"><header class="wang-pagebar"><a class="wang-brand" href="index.html"><span class="wang-brand-mark" aria-hidden="true">可</span>可画</a><div><a href="templates.html">模板</a><a href="my.html">我的</a></div></header>
+<main class="wang-auth-wrap"><section class="wang-auth-card"><p class="wang-eyebrow">YOUR CREATIVE SPACE</p><h1>创建账号</h1><p class="wang-muted" data-auth-intro>首次本地部署时，第一个注册的账号为管理员；之后注册的账号为普通创作者。密码使用加盐哈希保存。</p>
+<p class="wang-muted" data-auth-file-notice hidden>当前为离线版。此账号保存在当前浏览器，用于离线前台。</p>
+<form method="post" novalidate data-auth-form="register"><div class="wang-form-item"><label for="wang-username">用户名</label><input name="username" id="wang-username" type="text" minlength="3" maxlength="32" required autocomplete="username" placeholder="3–32 位文字、数字、横线或下划线"><small>用户名用于登录，显示名称可以另外填写。</small></div><div class="wang-form-item"><label for="wang-name">显示名称</label><input name="name" id="wang-name" type="text" maxlength="40" autocomplete="nickname" placeholder="你的创作昵称"></div>
+<div class="wang-form-item"><label for="wang-password">密码</label><input name="password" id="wang-password" type="password" minlength="8" maxlength="128" required autocomplete="new-password" placeholder="至少 8 位字符"></div><div class="wang-form-item"><label for="wang-confirm">确认密码</label><input name="confirm" id="wang-confirm" type="password" minlength="8" maxlength="128" required autocomplete="new-password"></div><button class="wang-btn" type="submit">创建账号</button><p class="wang-live-status" data-auth-status role="status" aria-live="polite"></p></form><p class="wang-auth-switch"><a href="login.html" data-auth-switch>已有账号？立即登录</a></p></section></main>
+<footer class="wang-site-footer">可画风格设计练习 · 从灵感到作品<br>王乐 · 24002120206</footer>
+<script src="js/wang-service.js" defer></script><script src="js/wang-nav.js" defer></script>
+<script src="js/wang-auth.js" defer></script>
+</body></html>

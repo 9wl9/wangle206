@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- 姓名：王乐 学号：24002120206 日期：2026-12-10 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PC 数据管理后台 · 灵感工坊</title>
+  <script src="../js/wang-access.js"></script>
+  <link rel="stylesheet" href="./wang-admin.css">
+  <script src="../js/wang-service.js" defer></script>
+  <script src="./wang-admin.js" defer></script>
+</head>
+<body>
+  <main class="wang-login-layout" data-admin-login-view>
+    <section class="wang-access-card" aria-labelledby="wang-login-title">
+      <h1 id="wang-login-title">管理员登录</h1>
+      <form data-admin-login-form method="post">
+        <label class="wang-form-item" for="wang-login-username">管理员账号
+          <input id="wang-login-username" name="username" autocomplete="username" required maxlength="32">
+        </label>
+        <label class="wang-form-item" for="wang-login-password">密码
+          <input id="wang-login-password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+        </label>
+        <p class="wang-form-message" data-admin-login-status role="status"></p>
+        <button class="wang-btn wang-login-submit" type="submit">登录</button>
+      </form>
+    </section>
+  </main>
+
+  <main class="wang-login-layout" data-admin-denied-view hidden>
+    <section class="wang-access-card" aria-labelledby="wang-denied-title">
+      <h1 id="wang-denied-title">此账号没有管理权限</h1>
+      <button class="wang-btn" data-admin-relogin type="button">切换账号</button>
+    </section>
+  </main>
+
+  <main class="wang-admin-layout" data-admin-live data-admin-app hidden>
+    <header class="wang-admin-header">
+      <h1>数据管理</h1>
+      <div class="wang-admin-account">
+        <span data-admin-user>管理员</span>
+        <button class="wang-btn-outline" type="button" data-admin-logout>退出登录</button>
+      </div>
+    </header>
+
+    <nav class="wang-admin-tabs" data-admin-tabs aria-label="数据类别">
+      <button type="button" class="wang-active" data-entity="templates" aria-pressed="true">模板</button>
+      <button type="button" data-entity="categories" aria-pressed="false">分类</button>
+      <button type="button" data-entity="assets" aria-pressed="false">素材</button>
+    </nav>
+
+    <section class="wang-content-panel" aria-labelledby="wang-content-title">
+      <div class="wang-panel-heading">
+        <h2 id="wang-content-title" data-admin-content-title>模板管理</h2>
+        <div class="wang-panel-actions">
+          <button class="wang-btn-outline" type="button" data-admin-refresh>刷新</button>
+          <button class="wang-btn" type="button" data-admin-add>新增模板</button>
+        </div>
+      </div>
+      <div class="wang-admin-toolbar">
+        <form data-admin-search-form role="search">
+          <label class="wang-sr-only" for="wang-admin-search">搜索数据</label>
+          <input id="wang-admin-search" data-admin-search type="search" maxlength="100" placeholder="搜索名称、标识或描述">
+          <button class="wang-btn-outline" type="submit">搜索</button>
+        </form>
+        <label class="wang-size-label">每页
+          <select data-admin-size aria-label="每页记录数">
+            <option value="10">10 条</option>
+            <option value="20">20 条</option>
+            <option value="50">50 条</option>
+          </select>
+        </label>
+      </div>
+      <div class="wang-table-scroll">
+        <table class="wang-content-table" aria-labelledby="wang-content-title">
+          <thead><tr data-admin-headings><th scope="col">标识</th><th scope="col">名称与说明</th><th scope="col">分类</th><th scope="col">发布状态</th><th scope="col">更新时间</th><th scope="col">操作</th></tr></thead>
+          <tbody data-admin-rows></tbody>
+        </table>
+      </div>
+      <div class="wang-panel-footer">
+        <p class="wang-live-status" data-admin-status role="status"></p>
+        <div class="wang-pagination" aria-label="分页">
+          <span data-admin-page></span>
+          <button class="wang-btn-outline" type="button" data-admin-prev>上一页</button>
+          <button class="wang-btn-outline" type="button" data-admin-next>下一页</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="wang-admin-dialog" data-admin-dialog aria-labelledby="wang-admin-form-title">
+    <form>
+      <header class="wang-dialog-header">
+        <h2 id="wang-admin-form-title" data-admin-form-title>新增记录</h2>
+        <button class="wang-btn-outline" type="button" data-admin-cancel aria-label="关闭编辑窗口">关闭</button>
+      </header>
+      <div class="wang-dialog-body">
+        <div class="wang-form-grid" data-admin-fields></div>
+        <p class="wang-form-message" data-admin-form-status role="status"></p>
+      </div>
+      <footer class="wang-dialog-footer">
+        <button class="wang-btn-outline" type="button" data-admin-cancel>取消</button>
+        <button class="wang-btn" type="submit">保存记录</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>
+

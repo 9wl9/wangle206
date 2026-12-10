@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：王乐 学号：24002120206 日期：2026-12-09 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>启动项目 · 灵感工坊</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f2fb; color: #211933; font: 16px/1.65 system-ui, sans-serif; }
+    .wang-launch { box-sizing: border-box; width: min(36rem, calc(100% - 2rem)); margin: 1rem 0; padding: clamp(1.35rem, 5vw, 2.5rem); background: #fff; border: 1px solid #e4dcef; border-radius: 1.25rem; }
+    h1 { margin: 0 0 .75rem; font-size: 1.65rem; line-height: 1.3; }
+    p { margin: .75rem 0; }
+    code { overflow-wrap: anywhere; }
+    .wang-launch-status { min-height: 1.65rem; color: #533283; }
+    .wang-launch-actions { display: flex; gap: .75rem 1rem; align-items: center; flex-wrap: wrap; }
+    button { font: inherit; padding: .4rem .9rem; color: #fff; background: #6534bc; border: 0; border-radius: .55rem; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    a { color: #592baa; }
+  </style>
+</head>
+<body>
+  <main class="wang-launch">
+    <h1 id="wang-launch-heading">打开灵感工坊服务版</h1>
+    <p id="wang-launch-intro">服务版通过本机 8206 端口登录并读取模板。也可直接双击 frontend/index.html 使用本地前台。</p>
+    <ol>
+      <li>如果收到的是 ZIP，先完整解压。</li>
+      <li>在 <code>canva-level3</code> 文件夹运行 <code>npm start</code>，并保持终端窗口打开。</li>
+    </ol>
+    <p class="wang-launch-status" id="wang-launch-status" role="status"></p>
+    <div class="wang-launch-actions">
+      <button type="button" id="wang-launch-check" hidden>重新检查</button>
+      <a href="http://127.0.0.1:8206/" id="wang-launch-link">打开网站</a>
+    </div>
+  </main>
+  <script>
+    const wangBase = document.documentElement.dataset.wangRuntime === 'server'
+      ? new URL('/', location.href).href
+      : 'http://127.0.0.1:8206/';
+    const wangRequested = new URLSearchParams(location.search).get('next') || '';
+    const wangValid = /^(?:admin\/|[a-z-]+\.html)(?:\?[^#\r\n]*)?$/.test(wangRequested) && !/^launch\.html/.test(wangRequested);
+    const wangLink = document.getElementById('wang-launch-link');
+    const wangStatus = document.getElementById('wang-launch-status');
+    const wangCheck = document.getElementById('wang-launch-check');
+    const wangAdmin = /^admin\/(?:\?|$)/.test(wangRequested);
+    wangLink.href = new URL(wangValid ? wangRequested : './', wangBase).href;
+    if (wangAdmin) {
+      document.title = '打开 PC 数据管理后台 · 灵感工坊';
+      document.getElementById('wang-launch-heading').textContent = '打开 PC 数据管理后台';
+      document.getElementById('wang-launch-intro').textContent = '后台数据由本机 8206 服务提供。请启动服务后使用管理员账号登录。';
+      wangLink.textContent = '打开 PC 后台';
+    }
+    wangCheck.hidden = false;
+
+    // 只有项目服务正常响应时才离开启动说明页。
+    async function wangOpenWhenReady() {
+      wangCheck.disabled = true;
+      wangStatus.textContent = '正在检查本机服务…';
+      try {
+        const wangResponse = await fetch(new URL('api/health', wangBase), {
+          cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(2200)
+        });
+        const wangResult = await wangResponse.json();
+        if (wangResponse.status === 503 && wangResult.code === 503 && wangResult.message) {
+          wangStatus.textContent = wangResult.message;
+          return;
+        }
+        if (!wangResponse.ok || wangResult.data?.service !== 'canva-level3') throw new Error('项目服务不可用');
+        location.replace(wangLink.href);
+      } catch {
+        wangStatus.textContent = '尚未连接到项目服务。启动后可重新检查或直接打开入口。';
+      } finally {
+        wangCheck.disabled = false;
+      }
+    }
+    wangCheck.addEventListener('click', wangOpenWhenReady);
+    wangOpenWhenReady();
+  </script>
+</body>
+</html>

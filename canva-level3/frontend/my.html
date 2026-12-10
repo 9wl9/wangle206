@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：王乐 学号：24002120206 日期：2026-11-27 -->
+<head>
+  <script src="js/wang-access.js"></script>
+  <meta charset="UTF-8">
+  <script src="js/wang-theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="可画个人资料、创作偏好与常用入口。">
+  <!-- 学号：24002120206 姓名：王乐 -->
+  <title>我的 | 可画 | 24002120206 王乐</title>
+  <link rel="stylesheet" href="css/wangle.css">
+</head>
+<body class="wang-profile-page">
+  <header class="wang-topbar">
+    <a class="wang-brand" href="index.html" aria-label="可画首页">
+      <span class="wang-brand-mark" aria-hidden="true">可</span>
+      <span>可画</span>
+    </a>
+  </header>
+
+  <main class="wang-container">
+    <section class="wang-account-card" data-my-account aria-label="个人账号">
+      <p class="wang-account-card-status" data-my-status role="status">正在检查登录状态…</p>
+      <div class="wang-account-card-member" data-my-member hidden>
+        <span class="wang-account-card-avatar" data-my-avatar aria-hidden="true"></span>
+        <div class="wang-account-card-identity">
+          <h1 data-my-name></h1>
+          <p class="wang-account-card-details">
+            <span class="wang-account-card-username">账号 <span data-my-username></span></span>
+            <span class="wang-account-card-role" data-my-role></span>
+          </p>
+        </div>
+        <a class="wang-account-card-link" href="settings.html">账户设置</a>
+      </div>
+      <div class="wang-account-card-guest" data-my-guest hidden>
+        <div>
+          <h1>欢迎来到你的工作空间</h1>
+          <p>登录后可保存作品，并在下次访问时恢复。</p>
+        </div>
+        <div class="wang-account-card-actions">
+          <a class="wang-btn" href="login.html?next=my.html">登录</a>
+          <a class="wang-btn-outline" href="register.html">创建账号</a>
+          <a class="wang-account-card-link" href="settings.html">本机设置</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wang-settings-layout">
+      <aside class="wang-settings-sidebar" aria-label="我的页面导航">
+        <a class="wang-settings-side-link wang-active" href="#wang-profile" data-profile-nav="wang-profile">个人资料</a>
+        <a class="wang-settings-side-link" href="#wang-preferences" data-profile-nav="wang-preferences">偏好</a>
+        <a class="wang-settings-side-link" href="#wang-shortcuts" data-profile-nav="wang-shortcuts">常用入口</a>
+      </aside>
+
+      <div class="wang-settings-content">
+        <section class="wang-settings-panel is-visible" id="wang-profile" aria-labelledby="wang-profile-title">
+          <div class="wang-panel-heading">
+            <div><p class="wang-eyebrow">PROFILE</p><h2 id="wang-profile-title">本机创作资料</h2></div>
+            <span class="wang-panel-index">01</span>
+          </div>
+          <form id="wang-profile-form">
+            <div class="wang-settings-grid">
+              <div class="wang-form-item">
+                <label for="wang-profile-name">显示名称</label>
+                <input id="wang-profile-name" name="name" type="text" autocomplete="name" placeholder="例如：王乐" required>
+              </div>
+              <div class="wang-form-item">
+                <label for="wang-profile-email">联系邮箱</label>
+                <input id="wang-profile-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+              </div>
+            </div>
+            <div class="wang-form-item">
+              <label for="wang-profile-bio">个人简介</label>
+              <textarea id="wang-profile-bio" name="bio" rows="3" placeholder="写下你喜欢的创作方向"></textarea>
+            </div>
+            <div class="wang-settings-actions">
+              <button type="submit">保存本机资料</button>
+              <p class="wang-form-status" id="wang-profile-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="wang-settings-panel" id="wang-preferences" aria-labelledby="wang-preferences-title">
+          <div class="wang-panel-heading">
+            <div><p class="wang-eyebrow">PREFERENCES</p><h2 id="wang-preferences-title">创作偏好</h2></div>
+            <span class="wang-panel-index">02</span>
+          </div>
+          <form id="wang-preferences-form">
+            <div class="wang-form-item">
+              <label for="wang-preferred-category">常用创作类型</label>
+              <select id="wang-preferred-category" name="category">
+                <option value="poster">活动海报</option>
+                <option value="social">社交媒体</option>
+                <option value="document">文档与笔记</option>
+                <option value="presentation">演示文稿</option>
+              </select>
+            </div>
+            <label class="wang-setting-toggle" for="wang-weekly-digest">
+              <span><strong>接收灵感周报</strong><small>在本机保存你的选择，不会发送个人信息。</small></span>
+              <input id="wang-weekly-digest" name="digest" type="checkbox">
+            </label>
+            <div class="wang-settings-actions">
+              <button type="submit">保存偏好</button>
+              <p class="wang-form-status" id="wang-preferences-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="wang-settings-panel" id="wang-shortcuts" aria-labelledby="wang-shortcuts-title">
+          <div class="wang-panel-heading">
+            <div><p class="wang-eyebrow">QUICK ACCESS</p><h2 id="wang-shortcuts-title">继续创作</h2></div>
+            <span class="wang-panel-index">03</span>
+          </div>
+          <div class="wang-shortcut-list">
+            <a href="templates.html"><span><strong>模板库</strong><small>从现成版式开始</small></span><span aria-hidden="true">›</span></a>
+            <a href="editor.html"><span><strong>创作工作台</strong><small>继续调整标题与配色</small></span><span aria-hidden="true">›</span></a>
+            <a href="works.html"><span><strong>我的项目</strong><small>查看已保存的设计草稿</small></span><span aria-hidden="true">›</span></a>
+            <a href="assets.html"><span><strong>素材库</strong><small>挑选图片与视觉灵感</small></span><span aria-hidden="true">›</span></a>
+            <a href="ai.html"><span><strong>AI 设计助手</strong><small>从一句描述生成设计方向</small></span><span aria-hidden="true">›</span></a>
+            <a href="brand.html"><span><strong>品牌套件</strong><small>复用常用品牌颜色与字体</small></span><span aria-hidden="true">›</span></a>
+            <a href="export.html"><span><strong>导出与分享</strong><small>交付最近保存的作品</small></span><span aria-hidden="true">›</span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/wang-service.js" defer></script>
+  <script src="js/wang-nav.js" defer></script>
+  <script src="js/wang-profile.js" defer></script><script src="js/wang-my-live.js" defer></script>
+<footer class="wang-site-footer">可画风格设计练习 · 王乐 · 24002120206</footer></body>
+</html>

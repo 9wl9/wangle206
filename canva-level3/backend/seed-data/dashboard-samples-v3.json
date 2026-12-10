@@ -1,0 +1,64 @@
+{
+  "templates": [
+    {
+      "id": "demo-coffee-workshop",
+      "title": "社区手冲体验活动海报",
+      "subtitle": "跟邻居一起冲一杯咖啡",
+      "image": "1060",
+      "alt": "手冲壶将水倒入玻璃滤杯中的咖啡粉",
+      "category": "poster",
+      "categoryLabel": "活动海报",
+      "size": "竖版 1080 × 1920",
+      "summary": "以手冲咖啡实景作背景，在暖棕色信息区展示体验活动。",
+      "guide": "替换活动名称、日期和集合地点，在报名信息里注明人数上限。",
+      "use": "社区活动、社团手作体验、咖啡入门课程。",
+      "design": {"style": "bottom", "accent": "#4a3024", "ink": "#fff1df"}
+    },
+    {
+      "id": "demo-cloud-travel-cover",
+      "title": "云端旅行图文封面",
+      "subtitle": "把倒映在水面的天空留住",
+      "image": "1056",
+      "alt": "蓝天与大朵白云倒映在平静的水面上",
+      "category": "social",
+      "categoryLabel": "社交媒体",
+      "size": "竖版 1080 × 1350",
+      "summary": "利用水天相映的背景和浅蓝色标题区，突出旅行主题。",
+      "guide": "将标题替换为目的地或游记主题，在副标题补上日期和路线。",
+      "use": "旅行笔记、自然观察图文、个人摄影分享。",
+      "design": {"style": "top", "accent": "#e6f0fa", "ink": "#173e65"}
+    },
+    {
+      "id": "demo-forest-water-study",
+      "title": "森林水系研究汇报封面",
+      "subtitle": "记录从瀑布到河谷的变化",
+      "image": "1039",
+      "alt": "瀑布从林间崖壁冲入绿意浓密的山谷",
+      "category": "presentation",
+      "categoryLabel": "演示文稿",
+      "size": "横版 1920 × 1080",
+      "summary": "用森林瀑布作主图，深绿色标题区可放置小组研究主题。",
+      "guide": "填写课题名称、成员和汇报日期，其余页面可按观察方法、发现和结论组织。",
+      "use": "地理课程展示、生态观察、小组调研汇报。",
+      "design": {"style": "bottom", "accent": "#173e34", "ink": "#f3fff1"}
+    }
+  ],
+  "assets": [
+    {
+      "id": "demo-valley-sunrise-photo",
+      "name": "山谷日出实景",
+      "category": "nature",
+      "categoryLabel": "自然风景",
+      "image": "1037",
+      "alt": "金色日光从山脊透出，照亮近处的树梢"
+    },
+    {
+      "id": "demo-blue-star-trails",
+      "name": "环形星轨背景",
+      "category": "abstract",
+      "categoryLabel": "抽象色彩",
+      "image": "1042",
+      "alt": "蓝白环形星轨围绕夜空下的人物剪影"
+    }
+  ]
+}

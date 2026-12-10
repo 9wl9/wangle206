@@ -1,0 +1,15 @@
+{
+  "name": "inspiration-studio",
+  "version": "1.0.0",
+  "description": "灵感工坊——网站设计与制作课程作业（学号：24002120206 姓名：王乐）",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:browser": "node server.js --open",
+    "build:template-catalog": "node backend/export-template-catalog.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

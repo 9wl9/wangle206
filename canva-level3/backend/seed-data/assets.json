@@ -1,0 +1,12 @@
+{
+  "assets": [
+    { "name": "山间晨光", "category": "nature", "categoryLabel": "自然风景", "image": "1035", "alt": "层叠山峦与自然风景素材" },
+    { "name": "手作纸感", "category": "texture", "categoryLabel": "纹理背景", "image": "1028", "alt": "自然纸张颗粒感纹理素材" },
+    { "name": "午后工作桌", "category": "still-life", "categoryLabel": "静物摄影", "image": "1060", "alt": "桌面物件与自然光影的静物摄影素材" },
+    { "name": "城市几何", "category": "architecture", "categoryLabel": "建筑空间", "image": "1012", "alt": "城市建筑立面与几何线条素材" },
+    { "name": "窗边绿意", "category": "plant", "categoryLabel": "植物细节", "image": "1056", "alt": "枝叶与柔和日光构成的植物素材" },
+    { "name": "流动色彩", "category": "abstract", "categoryLabel": "抽象色彩", "image": "1033", "alt": "冷暖交织的抽象色彩与光影素材" },
+    { "name": "湖畔远山", "category": "nature", "categoryLabel": "自然风景", "image": "1011", "alt": "湖泊和远山的自然风景素材" },
+    { "name": "器物与留白", "category": "still-life", "categoryLabel": "静物摄影", "image": "1080", "alt": "简洁构图的日常器物静物素材" }
+  ]
+}

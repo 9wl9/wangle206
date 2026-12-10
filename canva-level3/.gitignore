@@ -1,0 +1,26 @@
+# 依赖与日志
+node_modules/
+*.log
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 服务端密钥与本机配置
+.env
+.env.*
+!.env.example
+
+# SQLite运行数据、事务日志及本地会话
+backend/data/*.sqlite
+backend/data/*.sqlite-*
+backend/data/*.db
+backend/data/*.db-*
+
+# 本地开发缓存与交付临时文件
+.cache/
+coverage/
+*.tmp
+
+# 服务端生成的私有导出
+backend/exports/
