@@ -1,0 +1,112 @@
+/* 姓名：王乐 学号：24002120206 日期：2026-12-13 — 通用交互、宽屏布局与减少动效 */
+
+/* 交互反馈 */
+:root {
+  --wang-motion-fast: 160ms;
+  --wang-motion-standard: 240ms;
+}
+a,
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--wang-motion-fast) ease,
+    background-color var(--wang-motion-fast) ease,
+    border-color var(--wang-motion-fast) ease,
+    box-shadow var(--wang-motion-standard) ease,
+    transform var(--wang-motion-fast) ease,
+    opacity var(--wang-motion-fast) ease;
+}
+a:active,
+button:active,
+[role="button"]:active {
+  transform: translateY(1px) scale(0.97);
+}
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(112, 71, 235, 0.36);
+  outline-offset: 3px;
+}
+
+.wang-settings-side-link {
+  transition:
+    color var(--wang-motion-fast) ease,
+    background-color var(--wang-motion-fast) ease,
+    border-color var(--wang-motion-fast) ease,
+    transform var(--wang-motion-fast) ease;
+}
+
+/* 底栏交互 */
+.wang-bottom-link {
+  min-height: 52px;
+  transition:
+    color var(--wang-motion-fast) ease,
+    transform var(--wang-motion-fast) ease;
+}
+.wang-bottom-link .wang-nav-icon {
+  transition:
+    transform var(--wang-motion-fast) cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color var(--wang-motion-fast) ease,
+    box-shadow var(--wang-motion-fast) ease;
+}
+.wang-bottom-link:active .wang-nav-icon {
+  transform: translateY(-2px) scale(0.92);
+}
+.wang-bottom-link.wang-current .wang-nav-icon {
+  transform: translateY(-1px);
+}
+/* 桌面布局，网格区域分配见 wang-records.css */
+@media (min-width: 760px) {
+  body {
+    width: min(100%, 1200px);
+    max-width: none;
+    box-shadow: none;
+  }
+  body.wang-templates-page {
+    background-color: #f7f8fa;
+  }
+  .wang-templates-page > header {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .wang-templates-page > main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px 130px !important;
+  }
+  .wang-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 36px 120px;
+  }
+  .wang-bottom-nav {
+    max-width: 1200px;
+  }
+}
+
+/* 系统偏好减少动效 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* 减少动效时保留按键反馈 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  a,
+  button,
+  [role="button"],
+  .wang-smart-tool,
+  .wang-create-circle {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

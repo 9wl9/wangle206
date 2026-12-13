@@ -1,0 +1,212 @@
+/* 姓名：王乐 学号：24002120206 日期：2026-12-13 — 页面导航、模板及素材网格、分页与状态 */
+
+/* 页头与账号状态栏 */
+[hidden] {
+  display: none !important;
+}
+.wang-pagebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--wang-border);
+}
+.wang-pagebar > div {
+  display: flex;
+  gap: 18px;
+  color: var(--wang-text-2);
+}
+.wang-session-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 20px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  font-size: 12px;
+  min-height: 40px;
+}
+.wang-session-bar a,
+.wang-session-bar button {
+  color: var(--wang-purple);
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+}
+.wang-session-bar .wang-session-name {
+  margin-right: auto;
+  color: var(--wang-text-2);
+  overflow-wrap: anywhere;
+}
+
+/* 模板及素材搜索、分类筛选 */
+.wang-library-heading {
+  margin-bottom: 24px;
+}
+.wang-library-heading h1 {
+  font-size: 30px;
+  margin: 6px 0 10px;
+  line-height: 1.25;
+}
+.wang-library-heading p {
+  color: var(--wang-text-2);
+}
+.wang-library-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--wang-border);
+  border-radius: 16px;
+  background: #fff;
+}
+.wang-library-search > span:first-child {
+  font-size: 25px;
+  color: var(--wang-purple);
+}
+.wang-library-search input {
+  border: 0;
+  background: none;
+  outline: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 4px;
+}
+.wang-library-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 22px;
+  padding-bottom: 3px;
+}
+.wang-tpl-chip {
+  flex-shrink: 0;
+  border: 1px solid #ded4fa;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  min-height: 44px;
+}
+.wang-tpl-chip.wang-active {
+  background: var(--wang-purple);
+  border-color: var(--wang-purple);
+  color: #fff;
+}
+
+/* 模板、素材与作品共用卡片 */
+.wang-library-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.wang-library-card {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #eee;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  animation: wang-library-in 0.32s ease both;
+}
+.wang-library-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px #34226814;
+}
+.wang-library-card > img,
+.wang-library-card > a > img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+.wang-library-card > .wang-template-preview {
+  object-fit: contain;
+  background: #efedf4;
+}
+.wang-library-card > div,
+.wang-library-card > a > div {
+  padding: 12px;
+}
+.wang-library-card h2,
+.wang-library-card h3 {
+  font-size: 15px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.wang-library-card small,
+.wang-library-card p {
+  color: var(--wang-text-2);
+  font-size: 12px;
+}
+.wang-library-card p {
+  overflow-wrap: anywhere;
+}
+
+/* 空状态与分页 */
+.wang-empty-state {
+  grid-column: 1/-1;
+  width: 100%;
+  text-align: center;
+  padding: 28px 16px;
+  background: #fff;
+  border-radius: 16px;
+  color: var(--wang-text-2);
+}
+.wang-empty-state a {
+  color: var(--wang-purple);
+  margin: 12px 6px 0;
+}
+.wang-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.wang-pagination button {
+  padding: 10px 13px;
+  min-height: 44px;
+  border: 1px solid #ded4fa;
+  border-radius: 10px;
+  color: var(--wang-purple);
+  background: #fff;
+}
+
+/* 操作反馈和页脚 */
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.wang-site-footer,
+body:not(.wang-editor-page) > footer {
+  display: block;
+  color: var(--wang-text-3);
+  text-align: center;
+  padding: 18px 20px 110px;
+  font-size: 12px;
+}
+.wang-container {
+  padding-bottom: 28px;
+}
+.wang-muted {
+  color: var(--wang-text-2);
+  font-size: 13px;
+  margin: 10px 0;
+}
+.wang-live-status {
+  min-height: 24px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--wang-text-2);
+  overflow-wrap: anywhere;
+}

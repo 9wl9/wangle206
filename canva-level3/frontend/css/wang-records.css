@@ -1,0 +1,279 @@
+/* 姓名：王乐 学号：24002120206 日期：2026-12-13 — 模板详情、账号摘要、个人作品与网格适配 */
+
+/* 模板详情 */
+.wang-detail-layout {
+  display: grid;
+  gap: 24px;
+}
+.wang-detail-image {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.wang-detail-image.wang-template-preview {
+  object-fit: contain;
+  background: #efedf4;
+}
+.wang-detail-layout article h1 {
+  font-size: 29px;
+  margin: 12px 0;
+}
+.wang-detail-layout article p {
+  margin: 12px 0;
+  line-height: 1.75;
+}
+.wang-detail-layout article h2 {
+  font-size: 18px;
+  margin-top: 24px;
+}
+.wang-detail-layout article > a,
+.wang-detail-layout article > button {
+  margin: 14px 8px 0 0;
+}
+.wang-detail-subtitle {
+  color: var(--wang-text-2);
+  font-size: 17px;
+}
+.wang-detail-spec {
+  display: grid;
+  grid-template-columns: 85px 1fr;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 18px;
+  background: #fff;
+  border-radius: 14px;
+  font-size: 14px;
+}
+.wang-detail-spec dt {
+  color: var(--wang-text-3);
+}
+.wang-detail-spec dd {
+  margin: 0;
+}
+
+/* 我的作品搜索栏 */
+.wang-admin-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+.wang-admin-toolbar form {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+.wang-admin-toolbar input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+.wang-admin-toolbar button:not(.wang-btn) {
+  padding: 10px 15px;
+  background: #efe9fe;
+  color: var(--wang-purple);
+  border-radius: 10px;
+  min-height: 44px;
+}
+
+/* 账号摘要卡片 */
+.wang-account-card {
+  margin-bottom: 16px;
+  padding: clamp(12px, 4vw, 22px);
+  border: 1px solid var(--wang-border);
+  border-radius: 18px;
+  background: linear-gradient(105deg, var(--wang-white) 40%, var(--wang-purple-light));
+}
+.wang-account-card-member {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(10px, 3vw, 18px);
+}
+.wang-account-card-identity {
+  min-width: 0;
+}
+.wang-account-card h1 {
+  color: var(--wang-text);
+  font-size: clamp(19px, 5vw, 25px);
+  font-weight: 750;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+.wang-account-card-avatar {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 13vw, 58px);
+  aspect-ratio: 1;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #8254de, #4e32a0);
+  color: white;
+  font-size: 23px;
+  font-weight: 750;
+}
+.wang-account-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  margin-top: 4px;
+  color: var(--wang-text-2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.wang-account-card-username {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wang-account-card-role {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--wang-purple-light);
+  color: var(--wang-purple-dark);
+  font-weight: 650;
+}
+.wang-account-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--wang-border);
+  border-radius: 11px;
+  background: var(--wang-white);
+  color: var(--wang-purple-dark);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.wang-account-card-link::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 2px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.wang-account-card-link:hover {
+  background: var(--wang-purple-light);
+}
+.wang-account-card-status,
+.wang-account-card-guest p {
+  color: var(--wang-text-2);
+  font-size: 13px;
+}
+.wang-account-card-status {
+  padding-block: 12px;
+}
+.wang-account-card-guest p {
+  margin-top: 4px;
+}
+.wang-account-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* 作品列表及操作 */
+.wang-works-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* 作品列表及操作 */
+.wang-works-heading h1 {
+  font-size: 28px;
+}
+
+/* 作品列表及操作 */
+.wang-works-heading .wang-btn {
+  font-size: 13px;
+  padding: 10px 12px;
+}
+.wang-work-actions {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #eee;
+  font-size: 12px;
+}
+.wang-work-actions a,
+.wang-work-actions button {
+  color: var(--wang-purple);
+  padding: 5px 0;
+  min-height: 32px;
+}
+.wang-work-start {
+  margin-top: 40px;
+  padding: 24px;
+  border-radius: 18px;
+  background: #efe9fe;
+}
+.wang-work-start h2 {
+  font-size: 19px;
+}
+.wang-work-start p {
+  margin: 10px 0 16px;
+  font-size: 14px;
+}
+
+/* 辅助阅读 */
+.wang-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* 卡片出现动效 */
+@keyframes wang-library-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 宽屏网格和数据页间距 */
+@media (min-width: 760px) {
+  .wang-library-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .wang-detail-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 38px;
+  }
+  .wang-pagebar,
+  .wang-session-bar {
+    padding-inline: 36px;
+  }
+  .wang-works-page .wang-library-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .wang-auth-wrap {
+    padding-block: 50px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wang-library-card {
+    animation: none;
+    transition: none;
+  }
+}

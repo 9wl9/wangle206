@@ -1,0 +1,58 @@
+/* 姓名：王乐 学号：24002120206 日期：2026-12-13 — 导出作品 */
+.wang-download-main {
+  padding: 20px 20px 100px;
+  max-width: 720px;
+  margin: auto;
+}
+.wang-download-main h1 {
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+.wang-download-preview {
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #edeaf4;
+  border-radius: 14px;
+  margin: 20px 0;
+  padding: 14px;
+}
+.wang-download-preview img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  box-shadow: 0 4px 20px #0002;
+}
+.wang-download-main fieldset {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 18px 0;
+}
+.wang-download-main label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  margin-right: 10px;
+}
+.wang-download-main button {
+  width: 100%;
+  background: #7047eb;
+  color: white;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 16px;
+}
+.wang-download-main [role='status'] {
+  font-size: 13px;
+  margin-top: 16px;
+  min-height: 40px;
+}
+.wang-download-main a {
+  color: #7047eb;
+}
+.wang-download-main p {
+  line-height: 1.7;
+}

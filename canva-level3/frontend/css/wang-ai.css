@@ -1,0 +1,144 @@
+/* 姓名：王乐 学号：24002120206 日期：2026-12-13 — 智能创作 */
+.wang-ai-app {
+  background: linear-gradient(150deg, #d8eef5, #eee3fb 65%, #f7f7f7);
+  min-height: 100dvh;
+  padding-bottom: 100px;
+}
+.wang-ai-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+}
+.wang-ai-content {
+  padding: 20px;
+  max-width: 760px;
+  margin: auto;
+}
+.wang-ai-content h1 {
+  font-size: 30px;
+  line-height: 1.3;
+  color: #6557df;
+  margin: 5px 0 26px;
+}
+.wang-ai-box {
+  padding: 18px;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 6px 30px #7047eb12;
+}
+.wang-ai-box textarea {
+  width: 100%;
+  min-height: 125px;
+  resize: vertical;
+  border: 0;
+  outline: none;
+  font-size: 17px;
+  line-height: 1.6;
+  background: white;
+}
+.wang-ai-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.wang-ai-actions button,
+.wang-ai-apply {
+  background: #7047eb;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 12px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.wang-ai-actions button:last-child {
+  background: #f1ecfd;
+  color: #5e35bd;
+}
+.wang-ai-modes {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+.wang-ai-modes button {
+  background: #fff;
+  border: 1px solid #b9a4e8;
+  border-radius: 30px;
+  padding: 10px 14px;
+  font-size: 13px;
+  min-height: 44px;
+}
+.wang-ai-modes button[aria-pressed='true'] {
+  background: #7047eb;
+  color: white;
+}
+.wang-ai-note {
+  font-size: 12px;
+  color: #595666;
+  margin: 12px 0 24px;
+  line-height: 1.6;
+}
+.wang-ai-result {
+  padding: 20px;
+  background: #fff;
+  border-radius: 18px;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+.wang-ai-result h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.wang-ai-result .wang-ai-apply {
+  margin-top: 16px;
+}
+.wang-ai-swatches {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+.wang-ai-swatches span {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+.wang-ai-suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.wang-ai-suggestions button {
+  border-radius: 14px;
+  background: #ffffffaa;
+  padding: 16px;
+  text-align: left;
+  min-height: 88px;
+  line-height: 1.6;
+}
+.wang-ai-app [hidden] {
+  display: none !important;
+}
+#wang-ai-status {
+  min-height: 24px;
+  font-size: 13px;
+  color: #4d397a;
+  margin: 12px 0;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+@media (max-width: 360px) {
+  .wang-ai-content {
+    padding: 14px;
+  }
+  .wang-ai-modes {
+    gap: 4px;
+  }
+  .wang-ai-modes button {
+    padding: 10px;
+    font-size: 12px;
+  }
+}

@@ -6,6 +6,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "test": "node --test",
+    "build:offline": "node backend/export-template-catalog.js --offline",
     "start:browser": "node server.js --open",
     "build:template-catalog": "node backend/export-template-catalog.js"
   },

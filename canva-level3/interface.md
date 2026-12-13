@@ -1,18 +1,18 @@
 # 项目接口文档
 
-姓名：王乐　学号：24002120206　更新日期：2026-12-09
+姓名：王乐　学号：24002120206　更新日期：2026-12-13
 
-对应实现：`server.js` 与 `backend/app.js`。默认基址为 `http://localhost:8206`。以下JSON为接口格式和使用示例，不代表已经完成外部模型调用。动态ID、时间和token由服务器生成。
+服务入口为 `server.js` 和 `backend/app.js`，路由表见 `backend/routes/api.js`。默认基址为 `http://127.0.0.1:8206`。以下JSON为接口格式和使用示例，不代表已经完成外部模型调用。动态ID、时间和token由服务器生成。
 
 ## 公共约定
 
 - 请求体使用 `Content-Type: application/json`；GET参数通过URL传递。
 - 成功响应HTTP 200或201，`code`为0；错误HTTP状态与`code`一致。
-- 浏览器由统一服务 `frontend/js/wang-service.js` 随同源请求携带 HttpOnly 会话 Cookie。
+- 浏览器由统一服务 `frontend/js/core/wang-service.js` 随同源请求携带 HttpOnly 会话 Cookie。
 - 外部 API 客户端可将登录返回的 token 用作 `Authorization: Bearer <token>`。
 - 列表参数：`page`默认1，范围1–1000000；`size`默认20，范围1–100；`q`最长200字。
 - 模板、素材、作品列表可用 `category` 分类，`all`不限制分类；分类列表可用 `type=template|asset|all`，并包含类型为`all`的分类。
-- 请求体限8MB，作品 `canvas_json` 序列化文本限8MB。服务器使用参数化SQL。
+- 普通 JSON 请求体上限为 64 KiB，作品写入请求体上限为 8 MiB。服务器使用参数化SQL。
 
 成功对象：
 
@@ -77,6 +77,7 @@
 | 方法与路径 | 请求参数示例 | data响应 |
 |---|---|---|
 | GET `/api/templates` | `?page=1&size=4&q=招新&category=poster&sort=newest` | `items/total/page/size`，只返回published模板；`sort=newest` 时新入库模板在前 |
+| GET `/api/templates` | `?page=1&size=100&sort=recent&view=card` | 首页轮播和精选卡片共用，按最近修改顺序读取已发布模板 |
 | GET `/api/templates/:id` | `/api/templates/campus-recruit` | `{item: 模板}`；不存在或草稿404 |
 | GET `/api/categories` | `?type=template&q=海报&page=1&size=20` | `items/total/page/size` |
 | GET `/api/categories/:id` | `/api/categories/poster` | `{item: 分类}` |
@@ -85,7 +86,9 @@
 
 `q`即搜索接口能力，与分页、分类共用列表端点，不额外伪造一个未实现的`/search`路径。公共内容端点只支持GET，写入返回405。
 
-模板数据字段为 `id/title/subtitle/image/alt/category/categoryLabel/size`，以及展开后的 `badge/kicker/summary/guide/use` 等模板元数据。图片字段为本地编号，如 `1018`，页面映射为 `images/photo-1018.jpg`。扩充模板提供 `design` 对象，其中 `style` 选项为 `top`、`band` 或 `bottom`，`accent` 与 `ink` 分别指定面板色与文字色。列表预览和编辑器使用同一设计配置。
+`view=card` 仅影响前台模板列表。每项只含 `id`、`title`、`subtitle`、`image`、`alt`、`category`、`categoryLabel`。排序参数 `recent` 使用 `updated_at DESC, rowid DESC`，重新发布的旧模板也能排到前面。模板库保留 `sort=newest` 的入库顺序。列表的 `total` 仍是符合条件的模板总数。
+
+默认模板数据字段为 `id/title/subtitle/image/alt/category/categoryLabel/size`，以及展开后的 `badge/kicker/summary/guide/use` 等模板元数据。图片字段为本地编号，如 `1018`，页面映射为 `images/photo-1018.jpg`。扩充模板提供 `design` 对象，其中 `style` 选项为 `top`、`band` 或 `bottom`，`accent` 与 `ink` 分别指定面板色与文字色。列表预览和编辑器使用同一设计配置。
 
 首页、模板列表、详情及素材库通过8206端口的项目服务读取已发布内容，无本地数据回退；素材分类由 `/api/categories?size=100&type=asset` 读取。查询中的 `%`、`_` 按普通字符匹配。
 

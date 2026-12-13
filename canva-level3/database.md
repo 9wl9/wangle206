@@ -1,13 +1,13 @@
 # SQLite数据库与初始化文档
 
-姓名：王乐　学号：24002120206　更新日期：2026-12-09
+姓名：王乐　学号：24002120206　更新日期：2026-12-13
 
-对应实现：`backend/schema.sql`、`backend/seed.js`、`backend/app.js`。本版选择指导书路径A，使用真实Node.js接口和SQLite持久化，不把本地JSON文件当作运行数据库。
+对应实现：`backend/schema.sql`、`backend/seed.js`、`backend/models/database.js`。本版选择指导书路径A，使用真实Node.js接口和SQLite持久化，不把本地JSON文件当作运行数据库。
 
 ## 环境和执行顺序
 
 1. 使用 Node.js 24 及以上版本，在项目根目录执行 `npm start`，无需 `npm install`。
-2. `backend/app.js` 先读取 `backend/.env`，再读根目录 `.env`；已有进程环境变量优先，同名非空配置不重复覆盖。
+2. `backend/config.js` 先读取 `backend/.env`，再读根目录 `.env`；已有进程环境变量优先，同名非空配置不重复覆盖。
 3. 数据库默认位于 `backend/data/wang-canva.sqlite`。可使用 `WANG_DB_PATH` 指定其他位置，建议填写绝对路径。程序自动创建其父目录。
 4. 打开SQLite后设置WAL模式和5000毫秒忙等待，执行 `backend/schema.sql`。SQL中的 `PRAGMA foreign_keys=ON` 开启外键。
 5. `backend/seed.js` 在事务内根据 `wang_meta.seed_version` 按版本导入。版本 1 初始化原有数据，版本 2 补充 30 个模板，版本 3 追加 3 个示例模板和 2 项素材。已导入的版本不重复运行，已有模板、账号和作品不会被覆盖。
@@ -64,6 +64,8 @@ CREATE TABLE IF NOT EXISTS wang_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)
 | 素材 | 10 | 初始 8 条、仪表盘示例 2 条 |
 | 初始化标记 | 1 | `seed_version=3` |
 | 用户、会话、设计、留言 | 0 | 随注册、登录、保存和留言实际创建 |
+
+`backend/seed-data/templates.json` 包含首批 8 条记录。`backend/models/catalog.js` 负责按发布状态和修改时间查询，首页只读取展示字段。
 
 原有模板 ID 为 `weekend-market`、`daily-notes`、`clear-proposal`、`warm-invite`、`new-product`、`reading-notes`、`campus-recruit`、`travel-diary`。扩充模板为 `poster/social/presentation/document/nature/texture/still-life/architecture/plant/abstract` 各增 3 条，后六类同时用于素材库筛选。已被管理员删除的分类不会因升级而恢复。
 

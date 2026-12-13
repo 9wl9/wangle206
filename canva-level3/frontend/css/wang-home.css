@@ -1,0 +1,474 @@
+/* 姓名：王乐 学号：24002120206 日期：2026-12-13 — 首页专属样式 */
+.wang-home-bar {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+}
+.wang-menu-button {
+  font-size: 24px;
+  color: var(--wang-text);
+}
+.wang-create-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.wang-home-heading {
+  font-size: 19px;
+  font-weight: 800;
+}
+.wang-tools-heading {
+  margin-bottom: 14px;
+}
+.wang-more-designs {
+  font-size: 13px;
+  color: var(--wang-text-2);
+  font-weight: 500;
+}
+
+/* 渐变背景与主标题 */
+body.wang-home-page {
+  background: linear-gradient(180deg, #d8eef5 0%, #e8e0f5 40%, #f7f7f7 70%);
+}
+.wang-home-hero {
+  padding: 30px 20px 10px;
+  text-align: center;
+}
+.wang-home-hero h1 {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: #5148bd;
+  -webkit-text-fill-color: currentColor;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.wang-home-hero h1 .wang-hero-emoji {
+  font-size: 28px;
+  -webkit-text-fill-color: initial;
+}
+
+/* 首页灵感轮播 */
+.wang-hero-carousel {
+  position: relative;
+  border-radius: var(--wang-radius-l);
+  overflow: hidden;
+  margin-bottom: 16px;
+  aspect-ratio: 16/10;
+  background: var(--wang-white);
+}
+.wang-hero-carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wang-carousel-label {
+  position: absolute;
+  left: 12px;
+  bottom: 36px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  max-width: calc(100% - 24px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wang-carousel-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.wang-carousel-controls > button {
+  color: #fff;
+  font-size: 18px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3);
+}
+.wang-carousel-dots {
+  display: flex;
+  gap: 5px;
+}
+.wang-carousel-dots button {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+.wang-carousel-dots button[aria-pressed='true'] {
+  background: #fff;
+  width: 16px;
+  border-radius: 999px;
+}
+.wang-carousel-toggle {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 11px;
+}
+
+/* 轮播容器沿用原有宽高比，切换时只替换图片、说明和链接。 */
+.wang-hero-carousel [hidden] {
+  display: none;
+}
+.wang-slide-link {
+  display: block;
+  height: 100%;
+}
+.wang-slide-link:focus-visible {
+  outline-offset: -3px;
+}
+.wang-slide-message {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  padding: 16px;
+  text-align: center;
+  color: var(--wang-text-2);
+}
+.wang-home-featured .wang-library-card small {
+  overflow-wrap: anywhere;
+}
+
+/* 创建空白设计 */
+.wang-create-circles {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 10px 0;
+}
+.wang-create-circles::-webkit-scrollbar {
+  display: none;
+}
+.wang-create-circle {
+  flex-shrink: 0;
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+.wang-create-circle .wang-circle-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #fff;
+}
+.wang-create-circle small {
+  font-size: 12px;
+  color: var(--wang-text);
+  font-weight: 500;
+}
+.wang-create-circle + .wang-create-circle::before {
+  content: '';
+  position: absolute;
+  left: -12.5%;
+  top: 14px;
+  height: 36px;
+  width: 1px;
+  background: var(--wang-border);
+}
+
+/* 智能工具 */
+.wang-smart-tools {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.wang-smart-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+.wang-smart-tool .wang-smart-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #4a7cf0;
+}
+.wang-smart-tool small {
+  font-size: 11px;
+  color: var(--wang-text);
+  white-space: nowrap;
+}
+
+.wang-circle-icon.wang-icon-template {
+  background: #fff;
+  color: var(--wang-purple);
+  border: 1px solid var(--wang-border);
+}
+.wang-circle-icon.wang-icon-notes {
+  background: #f5474d;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.wang-icon-chat {
+  background: #22c55e;
+}
+.wang-icon-print {
+  background: #7047eb;
+}
+.wang-icon-promotion {
+  background: #14b8a6;
+}
+.wang-smart-icon.wang-icon-text {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 22px;
+}
+
+/* 卡片和工具悬停状态 */
+.wang-smart-tool,
+.wang-create-circle {
+  transform: translateZ(0);
+  transition:
+    transform var(--wang-motion-standard) cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow var(--wang-motion-standard) ease;
+}
+.wang-smart-tool:hover,
+.wang-create-circle:hover {
+  transform: translateY(-3px);
+}
+.wang-smart-tools {
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 首页刷新模板的操作区 */
+.wang-home-library-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+.wang-home-library-actions p {
+  color: var(--wang-text-2);
+  font-size: 13px;
+}
+.wang-home-library-actions button {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.wang-home-library-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* 侧滑抽屉 */
+#wang-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  visibility: hidden;
+}
+.wang-drawer-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.wang-drawer-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 82%;
+  max-width: 360px;
+  background: #fff;
+  transform: translateX(-100%);
+  transition: transform 0.28s ease;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.wang-drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: var(--wang-text);
+}
+.wang-drawer-item:active {
+  background: #f5f5f7;
+}
+.wang-drawer-item strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+.wang-drawer-item small {
+  display: block;
+  font-size: 12px;
+  color: var(--wang-text-3);
+  margin-top: 2px;
+}
+.wang-drawer-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f2f2f7;
+  color: var(--wang-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#wang-drawer.wang-open {
+  visibility: visible;
+}
+#wang-drawer.wang-open .wang-drawer-mask {
+  opacity: 1;
+}
+#wang-drawer.wang-open .wang-drawer-panel {
+  transform: translateX(0);
+}
+
+.wang-drawer-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+}
+.wang-drawer-close {
+  font-size: 22px;
+}
+.wang-drawer-title {
+  font-size: 20px;
+  font-weight: 800;
+}
+.wang-drawer-links {
+  padding: 8px 0;
+}
+.wang-drawer-copy {
+  flex: 1;
+}
+.wang-drawer-check {
+  color: #7047eb;
+  font-size: 18px;
+}
+.wang-drawer-avatar {
+  background: #efe9fe;
+  color: #7047eb;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 手机布局 */
+@media (max-width: 759px) {
+  .wang-home-content {
+    padding: 20px 16px 116px;
+  }
+  .wang-home-content > section {
+    margin-bottom: 30px;
+  }
+  .wang-create-circle {
+    width: 20%;
+  }
+  .wang-create-circle + .wang-create-circle::before {
+    left: -10%;
+  }
+  .wang-smart-tools {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 8px;
+  }
+  .wang-smart-tool .wang-smart-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+  }
+}
+
+/* 宽屏布局 */
+@media (min-width: 760px) {
+  body.wang-home-page {
+    background-color: #f7f8fa;
+  }
+  .wang-home-bar {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .wang-home-hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 34px 28px 26px;
+  }
+  .wang-home-content {
+    display: grid;
+    grid-template-areas: 'hero hero' 'create tools' 'featured featured';
+    grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+    gap: 28px 36px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 28px 130px;
+  }
+  .wang-home-content > section {
+    margin: 0;
+    min-width: 0;
+  }
+  .wang-create-circles {
+    justify-content: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .wang-smart-tools {
+    grid-template-columns: repeat(6, minmax(72px, 1fr));
+    gap: 16px 10px;
+  }
+  .wang-hero-carousel {
+    grid-area: hero;
+    aspect-ratio: 16/5;
+  }
+  .wang-home-create {
+    grid-area: create;
+  }
+  .wang-home-tools {
+    grid-area: tools;
+  }
+  .wang-home-featured {
+    grid-area: featured;
+  }
+}

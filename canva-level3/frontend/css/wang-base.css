@@ -1,0 +1,241 @@
+/* 姓名：王乐 学号：24002120206 日期：2026-12-13 — 全站变量、默认样式、顶栏与底部导航 */
+
+/* 颜色、圆角和移动端容器宽度 */
+:root {
+  --wang-purple: #7047EB;
+  --wang-purple-dark: #5F23D0;
+  --wang-purple-light: #EFE9FE;
+  --wang-bg: #F7F7F7;
+  --wang-white: #FFFFFF;
+  --wang-text: #1A1A1A;
+  --wang-text-2: #5F6368;
+  --wang-text-3: #8E8E93;
+  --wang-border: #E5E5E5;
+  --wang-chip: #EFEFEF;
+  --wang-radius-s: 8px;
+  --wang-radius-m: 12px;
+  --wang-radius-l: 16px;
+  --wang-app-width: 480px;
+}
+
+/* 基础样式 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", system-ui,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--wang-text);
+  background: var(--wang-bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  max-width: var(--wang-app-width);
+  margin: 0 auto;
+  min-height: 100vh;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 15px;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--wang-purple);
+  outline-offset: 2px;
+}
+
+/* 旧式导航与页脚，实际展示规则由当前页面决定 */
+nav {
+  display: none;
+}
+footer {
+  display: none;
+}
+
+/* 品牌顶栏 */
+.wang-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--wang-white);
+  border-bottom: 1px solid var(--wang-border);
+}
+.wang-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+.wang-brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--wang-purple);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+}
+.wang-top-link {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--wang-purple);
+  font-weight: 600;
+}
+
+/* 分区标题上方的小字 */
+.wang-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--wang-text-3);
+  margin-bottom: 4px;
+}
+
+/* 底部导航 */
+.wang-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--wang-app-width);
+  background: var(--wang-white);
+  border-top: 1px solid var(--wang-border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+.wang-bottom-link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--wang-purple);
+  padding: 4px 0;
+  font-weight: 500;
+}
+.wang-bottom-link .wang-nav-icon {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wang-purple);
+}
+.wang-bottom-link .wang-nav-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.wang-bottom-link small {
+  font-size: 11px;
+  color: var(--wang-purple);
+  font-weight: 600;
+}
+.wang-bottom-link.wang-current {
+  color: var(--wang-purple);
+  font-weight: 700;
+}
+.wang-bottom-link.wang-current small {
+  font-weight: 800;
+}
+.wang-create-nav {
+  position: relative;
+}
+.wang-create-nav .wang-nav-icon {
+  width: 56px;
+  height: 56px;
+  margin-top: -26px;
+  border-radius: 50%;
+  background: var(--wang-purple);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(112, 71, 235, 0.45);
+}
+.wang-create-nav .wang-nav-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2;
+}
+
+/* 通用内容容器与加载状态 */
+.wang-container {
+  padding: 16px 16px 100px;
+}
+.wang-page-title h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.wang-page-title > p:last-child {
+  font-size: 13px;
+  color: var(--wang-text-2);
+  margin-top: 6px;
+}
+.wang-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.wang-loading,
+.wang-empty-state {
+  padding: 30px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--wang-text-3);
+}

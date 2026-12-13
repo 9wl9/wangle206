@@ -20,7 +20,7 @@
   box-shadow: none;
 }
 
-html[data-wang-theme="dark"] .wang-account-settings-page {
+html[data-wang-theme='dark'] .wang-account-settings-page {
   --wang-account-canvas: #1c1627;
   --wang-account-wash: #322144;
   --wang-account-card: #292036;
@@ -43,7 +43,8 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   pointer-events: none;
 }
 
-.wang-account-top, .wang-account-main {
+.wang-account-top,
+.wang-account-main {
   width: min(100%, 640px);
   margin-inline: auto;
   padding-inline: clamp(16px, 4vw, 34px);
@@ -57,7 +58,9 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   padding-block: 16px 5px;
 }
 
-.wang-account-top-link, .wang-account-top-actions, .wang-account-icon-action {
+.wang-account-top-link,
+.wang-account-top-actions,
+.wang-account-icon-action {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -121,28 +124,37 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
 .wang-account-main > h1 {
   font-size: clamp(29px, 6vw, 42px);
   font-weight: 750;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
   line-height: 1.14;
   margin: 0 0 15px;
 }
 
-.wang-account-page-status, .wang-account-muted {
+.wang-account-page-status,
+.wang-account-muted {
   color: var(--wang-account-muted);
   font-size: 14px;
   line-height: 1.52;
 }
 
-.wang-account-page-status { margin-bottom: 12px; }
-.wang-account-page-status:empty, .wang-account-form-status:empty { display: none; }
+.wang-account-page-status {
+  margin-bottom: 12px;
+}
+.wang-account-page-status:empty,
+.wang-account-form-status:empty {
+  display: none;
+}
 
-.wang-account-dashboard, .wang-account-guest {
+.wang-account-dashboard,
+.wang-account-guest {
   display: grid;
   min-width: 0;
   gap: 12px;
   align-content: start;
 }
 
-.wang-account-dashboard { gap: 24px; }
+.wang-account-dashboard {
+  gap: 24px;
+}
 
 .wang-account-identity {
   position: relative;
@@ -165,7 +177,7 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
 
 .wang-account-identity::after {
   position: absolute;
-  content: "";
+  content: '';
   z-index: -1;
   width: 150px;
   height: 150px;
@@ -190,14 +202,25 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   overflow: hidden;
 }
 
-.wang-account-identity-copy { min-width: 0; }
-.wang-account-identity-copy strong, .wang-account-identity-copy small {
+.wang-account-identity-copy {
+  min-width: 0;
+}
+.wang-account-identity-copy strong,
+.wang-account-identity-copy small {
   display: block;
   overflow-wrap: anywhere;
 }
 
-.wang-account-identity-copy strong { font-size: 20px; font-weight: 750; line-height: 1.23; }
-.wang-account-identity-copy small { margin-top: 4px; color: var(--wang-account-muted); font-size: 12px; }
+.wang-account-identity-copy strong {
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.23;
+}
+.wang-account-identity-copy small {
+  margin-top: 4px;
+  color: var(--wang-account-muted);
+  font-size: 12px;
+}
 .wang-account-identity-toggle {
   display: grid;
   place-items: center;
@@ -208,14 +231,22 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   color: var(--wang-account-accent);
 }
 
-.wang-account-group, .wang-account-signed-out {
+.wang-account-group,
+.wang-account-signed-out {
   background: var(--wang-account-card);
   border: 1px solid var(--wang-account-line);
   border-radius: 17px;
 }
 
-.wang-account-signed-out h2 { font-size: 17px; line-height: 1.35; }
-.wang-account-team-section h2 { margin: 0 0 10px; font-size: 21px; line-height: 1.3; }
+.wang-account-signed-out h2 {
+  font-size: 17px;
+  line-height: 1.35;
+}
+.wang-account-team-section h2 {
+  margin: 0 0 10px;
+  font-size: 21px;
+  line-height: 1.3;
+}
 .wang-account-team-section .wang-account-team-create {
   width: 100%;
   min-height: 51px;
@@ -235,14 +266,23 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   border-radius: 10px;
 }
 
-.wang-account-team-list, .wang-account-reward-list, .wang-account-notification-list {
+.wang-account-team-list,
+.wang-account-reward-list,
+.wang-account-notification-list {
   display: grid;
   gap: 8px;
 }
-.wang-account-team-list:not(:empty) { margin-top: 10px; }
-.wang-account-reward-list:not(:empty) { margin-top: 15px; }
-.wang-account-notification-list:not(:empty) { margin-bottom: 13px; }
-.wang-account-team-list > :is(article, div, li), .wang-account-reward-list > :is(article, div, li),
+.wang-account-team-list:not(:empty) {
+  margin-top: 10px;
+}
+.wang-account-reward-list:not(:empty) {
+  margin-top: 15px;
+}
+.wang-account-notification-list:not(:empty) {
+  margin-bottom: 13px;
+}
+.wang-account-team-list > :is(article, div, li),
+.wang-account-reward-list > :is(article, div, li),
 .wang-account-notification-list > :is(article, div, li) {
   padding: 10px 12px;
   border: 1px solid var(--wang-account-line);
@@ -251,12 +291,15 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   overflow-wrap: anywhere;
 }
 
-.wang-account-team-list > p, .wang-account-notification-list > p {
+.wang-account-team-list > p,
+.wang-account-notification-list > p {
   color: var(--wang-account-muted);
   font-size: 13px;
 }
 
-.wang-account-group { overflow: hidden; }
+.wang-account-group {
+  overflow: hidden;
+}
 .wang-account-row {
   display: grid;
   grid-template-columns: 35px minmax(0, 1fr) auto;
@@ -269,24 +312,50 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   font-size: 15px;
 }
 
-.wang-account-row + .wang-account-row { border-top: 1px solid var(--wang-account-line); }
+.wang-account-row + .wang-account-row {
+  border-top: 1px solid var(--wang-account-line);
+}
 
 .wang-account-row-copy {
   min-width: 0;
   font-weight: 650;
 }
 
-.wang-account-row-end { display: inline-flex; align-items: center; gap: 5px; }
-.wang-account-row-end small { color: var(--wang-account-muted); font-size: 12px; }
-.wang-account-row-arrow { color: var(--wang-account-muted); }
-.wang-account-signout, .wang-account-signout .wang-account-row-icon {
+.wang-account-row-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.wang-account-row-end small {
+  color: var(--wang-account-muted);
+  font-size: 12px;
+}
+.wang-account-row-arrow {
+  color: var(--wang-account-muted);
+}
+.wang-account-signout,
+.wang-account-signout .wang-account-row-icon {
   color: var(--wang-account-danger);
 }
-.wang-account-signout .wang-account-row-icon { background: var(--wang-account-danger-bg); }
+.wang-account-signout .wang-account-row-icon {
+  background: var(--wang-account-danger-bg);
+}
 
-.wang-account-signed-out { padding: 20px; }
-.wang-account-signed-out p { margin-top: 7px; color: var(--wang-account-muted); font-size: 14px; }
-.wang-account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 13px; }
+.wang-account-signed-out {
+  padding: 20px;
+}
+.wang-account-signed-out p {
+  margin-top: 7px;
+  color: var(--wang-account-muted);
+  font-size: 14px;
+}
+.wang-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+}
 
 .wang-account-button {
   display: inline-flex;
@@ -311,8 +380,14 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   color: var(--wang-account-accent);
 }
 
-.wang-account-danger { background: var(--wang-account-danger-bg); color: var(--wang-account-danger); }
-.wang-account-button:disabled { opacity: .58; cursor: not-allowed; }
+.wang-account-danger {
+  background: var(--wang-account-danger-bg);
+  color: var(--wang-account-danger);
+}
+.wang-account-button:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
 
 .wang-account-dialog {
   width: min(100% - 32px, 460px);
@@ -327,7 +402,9 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   box-shadow: 0 24px 64px #170d2a66;
 }
 
-.wang-account-dialog::backdrop { background: #1b142866; }
+.wang-account-dialog::backdrop {
+  background: #1b142866;
+}
 .wang-account-dialog-header {
   position: sticky;
   z-index: 1;
@@ -341,7 +418,10 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   border-bottom: 1px solid var(--wang-account-line);
 }
 
-.wang-account-dialog-header h2 { font-size: 19px; line-height: 1.25; }
+.wang-account-dialog-header h2 {
+  font-size: 19px;
+  line-height: 1.25;
+}
 .wang-account-dialog-header button {
   display: grid;
   place-items: center;
@@ -352,11 +432,25 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   color: var(--wang-account-accent);
 }
 
-.wang-account-dialog-body { padding: 17px 20px 20px; }
-.wang-account-preferences .wang-account-dialog-header { justify-content: flex-start; }
-.wang-account-dialog-actions, .wang-account-form { display: grid; gap: 10px; }
-.wang-account-form label { display: grid; gap: 5px; font-size: 14px; font-weight: 630; }
-.wang-account-form input[type="text"], .wang-account-preferences-row select {
+.wang-account-dialog-body {
+  padding: 17px 20px 20px;
+}
+.wang-account-preferences .wang-account-dialog-header {
+  justify-content: flex-start;
+}
+.wang-account-dialog-actions,
+.wang-account-form {
+  display: grid;
+  gap: 10px;
+}
+.wang-account-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 630;
+}
+.wang-account-form input[type='text'],
+.wang-account-preferences-row select {
   width: 100%;
   min-height: 44px;
   padding: 7px 9px;
@@ -367,9 +461,19 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   font-size: 16px;
 }
 
-.wang-account-form-status { margin-top: 4px; color: var(--wang-account-accent); font-size: 13px; }
-.wang-account-preferences-section + .wang-account-preferences-section { margin-top: 19px; padding-top: 14px; border-top: 1px solid var(--wang-account-line); }
-.wang-account-preferences-section h3 { font-size: 16px; }
+.wang-account-form-status {
+  margin-top: 4px;
+  color: var(--wang-account-accent);
+  font-size: 13px;
+}
+.wang-account-preferences-section + .wang-account-preferences-section {
+  margin-top: 19px;
+  padding-top: 14px;
+  border-top: 1px solid var(--wang-account-line);
+}
+.wang-account-preferences-section h3 {
+  font-size: 16px;
+}
 .wang-account-preferences-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -378,15 +482,56 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   min-height: 53px;
   margin-block: 5px;
 }
-.wang-account-preferences-row:last-of-type { margin-bottom: 8px; }
-.wang-account-preferences-row strong, .wang-account-preferences-row small { display: block; font-size: 13px; }
-.wang-account-preferences-row small { margin-top: 2px; color: var(--wang-account-muted); font-size: 12px; }
-.wang-account-preferences-row select { width: min(100%, 132px); font-size: 14px; }
-.wang-account-preferences-row input, .wang-account-theme-options input { width: 18px; height: 18px; margin: 0; accent-color: #7147bb; }
-.wang-account-draft-meter { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0 5px; font-size: 14px; }
-.wang-account-storage-track { height: 6px; border-radius: 10px; background: var(--wang-account-subtle); overflow: hidden; }
-.wang-account-storage-track span { display: block; width: 0; height: 100%; background: #805bc2; }
-.wang-account-theme-options { display: grid; gap: 7px; margin: 0; padding: 0; border: 0; }
+.wang-account-preferences-row:last-of-type {
+  margin-bottom: 8px;
+}
+.wang-account-preferences-row strong,
+.wang-account-preferences-row small {
+  display: block;
+  font-size: 13px;
+}
+.wang-account-preferences-row small {
+  margin-top: 2px;
+  color: var(--wang-account-muted);
+  font-size: 12px;
+}
+.wang-account-preferences-row select {
+  width: min(100%, 132px);
+  font-size: 14px;
+}
+.wang-account-preferences-row input,
+.wang-account-theme-options input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #7147bb;
+}
+.wang-account-draft-meter {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 5px;
+  font-size: 14px;
+}
+.wang-account-storage-track {
+  height: 6px;
+  border-radius: 10px;
+  background: var(--wang-account-subtle);
+  overflow: hidden;
+}
+.wang-account-storage-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #805bc2;
+}
+.wang-account-theme-options {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
 .wang-account-theme-options label {
   display: flex;
   align-items: center;
@@ -413,22 +558,42 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
   outline-offset: 2px;
 }
 
-.wang-account-identity:focus-visible, .wang-account-row:focus-visible {
+.wang-account-identity:focus-visible,
+.wang-account-row:focus-visible {
   outline-offset: -2px !important;
 }
 
 @media (hover: hover) {
-  .wang-account-row:hover, .wang-account-icon-action:hover { background: var(--wang-account-subtle); }
-  .wang-account-top-link:hover { color: var(--wang-account-accent-hover); }
-  .wang-account-identity:hover { filter: brightness(1.07); }
+  .wang-account-row:hover,
+  .wang-account-icon-action:hover {
+    background: var(--wang-account-subtle);
+  }
+  .wang-account-top-link:hover {
+    color: var(--wang-account-accent-hover);
+  }
+  .wang-account-identity:hover {
+    filter: brightness(1.07);
+  }
 }
 
 @media (min-width: 760px) {
-  .wang-account-top { padding-top: 22px; }
-  .wang-account-main > h1 { margin-bottom: 19px; }
-  .wang-account-identity { grid-template-columns: 54px minmax(0, 1fr) 36px; padding: 18px; }
-  .wang-account-avatar { width: 54px; height: 54px; }
-  .wang-account-identity-copy strong { font-size: 24px; }
+  .wang-account-top {
+    padding-top: 22px;
+  }
+  .wang-account-main > h1 {
+    margin-bottom: 19px;
+  }
+  .wang-account-identity {
+    grid-template-columns: 54px minmax(0, 1fr) 36px;
+    padding: 18px;
+  }
+  .wang-account-avatar {
+    width: 54px;
+    height: 54px;
+  }
+  .wang-account-identity-copy strong {
+    font-size: 24px;
+  }
 }
 
 @media (max-width: 580px) {
@@ -444,11 +609,19 @@ html[data-wang-theme="dark"] .wang-account-settings-page {
     border-bottom: 0;
     overscroll-behavior: contain;
   }
-  .wang-account-preferences .wang-account-dialog-body { padding-bottom: calc(23px + env(safe-area-inset-bottom)); }
-  .wang-account-settings-page:has(.wang-account-preferences[open]) { overflow: hidden; }
+  .wang-account-preferences .wang-account-dialog-body {
+    padding-bottom: calc(23px + env(safe-area-inset-bottom));
+  }
+  .wang-account-settings-page:has(.wang-account-preferences[open]) {
+    overflow: hidden;
+  }
 }
 
 @media (max-width: 360px) {
-  .wang-account-preferences-row select { width: 116px; }
-  .wang-account-dialog-body { padding-inline: 15px; }
+  .wang-account-preferences-row select {
+    width: 116px;
+  }
+  .wang-account-dialog-body {
+    padding-inline: 15px;
+  }
 }

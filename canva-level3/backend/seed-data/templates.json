@@ -89,6 +89,28 @@
       "summary": "把书名、关键摘录、个人感受和下一步行动分成清楚区域。",
       "guide": "每页只记录一个核心观点，摘录与个人想法分栏填写，并预留页码、书名和日期。",
       "use": "推荐用途：读书笔记、课程摘要、知识卡片与学习记录。"
+    },
+    {
+      "id": "campus-recruit",
+      "title": "校园摄影社招新",
+      "subtitle": "用镜头记录青春",
+      "image": "1018",
+      "alt": "校园摄影社招新模板",
+      "category": "poster",
+      "categoryLabel": "活动海报",
+      "size": "竖版 1080 × 1920",
+      "summary": "课程补充的招新海报模板。"
+    },
+    {
+      "id": "travel-diary",
+      "title": "旅行日记封面",
+      "subtitle": "把风景写成故事",
+      "image": "1031",
+      "alt": "旅行日记封面模板",
+      "category": "social",
+      "categoryLabel": "社交媒体",
+      "size": "方形 1080 × 1080",
+      "summary": "课程补充的旅行记录模板。"
     }
   ]
 }

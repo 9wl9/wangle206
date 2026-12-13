@@ -1,0 +1,161 @@
+/* 姓名：王乐 学号：24002120206 日期：2026-12-13 — 用户设置的明暗主题和减少动效 */
+
+/* 主题变量 */
+html[data-wang-theme="light"] {
+  color-scheme: light;
+}
+html[data-wang-theme="dark"] {
+  color-scheme: dark;
+  --wang-purple: #c3a9ff;
+  --wang-purple-dark: #ceb8ff;
+  --wang-purple-light: #3a2b56;
+  --wang-bg: #191525;
+  --wang-white: #261f34;
+  --wang-text: #f5edf9;
+  --wang-text-2: #ccc0db;
+  --wang-text-3: #b0a3c0;
+  --wang-border: #483d56;
+  --wang-chip: #352d44;
+  --wang-dark-action: #7348dc;
+  background: var(--wang-bg);
+}
+
+/* 深色主题下的组件配色 */
+html[data-wang-theme="dark"] body.wang-home-page,
+html[data-wang-theme="dark"] .wang-ai-app {
+  background: linear-gradient(155deg, #242a42, #302344 42%, var(--wang-bg) 78%);
+}
+html[data-wang-theme="dark"] body.wang-templates-page {
+  background-color: var(--wang-bg);
+}
+html[data-wang-theme="dark"] :is(.wang-home-hero h1, .wang-ai-content h1) {
+  color: var(--wang-purple);
+}
+html[data-wang-theme="dark"]
+  :is(
+    .wang-pagebar,
+    .wang-session-bar,
+    .wang-drawer-panel,
+    .wang-library-search,
+    .wang-library-card,
+    .wang-empty-state,
+    .wang-pagination button,
+    .wang-tpl-card,
+    .wang-tpl-chip:not(.wang-active),
+    .wang-cat-chips button,
+    .wang-auth-card,
+    .wang-btn-outline,
+    .wang-detail-spec,
+    .wang-dashboard,
+    .wang-admin-dialog,
+    .wang-settings-panel,
+    .wang-brand-palette-panel,
+    .wang-app-settings-panel,
+    .wang-ai-box,
+    .wang-ai-result,
+    .wang-ai-modes button:not([aria-pressed="true"]),
+    .wang-ai-suggestions button,
+    .wang-studio-page > .wang-studio-panel
+  ) {
+  background: var(--wang-white);
+  border-color: var(--wang-border);
+  color: var(--wang-text);
+}
+html[data-wang-theme="dark"]
+  :is(
+    .wang-work-start,
+    .wang-drawer-item:active,
+    .wang-admin-toolbar button:not(.wang-btn),
+    .wang-smart-tool .wang-smart-icon,
+    .wang-studio-panel button:not([aria-selected="true"]),
+    .wang-library-card > .wang-template-preview,
+    .wang-detail-image.wang-template-preview,
+    .wang-download-preview
+  ) {
+  background: var(--wang-chip);
+  color: var(--wang-text);
+}
+html[data-wang-theme="dark"]
+  :is(
+    .wang-btn,
+    .wang-btn-primary,
+    .wang-brand-mark,
+    .wang-player-avatar,
+    .wang-create-nav,
+    .wang-tpl-chip.wang-active,
+    .wang-auth-card button[type="submit"],
+    .wang-settings-actions button,
+    .wang-brand-save-row button,
+    .wang-app-settings-actions button
+  ) {
+  background: var(--wang-dark-action);
+  color: #fff;
+}
+html[data-wang-theme="dark"] .wang-create-nav :is(span, svg) {
+  color: #fff;
+}
+html[data-wang-theme="dark"] .wang-bottom-nav .wang-create-nav small {
+  color: #fff;
+}
+html[data-wang-theme="dark"] .wang-settings-side-link.wang-active {
+  background: var(--wang-purple-light);
+  color: var(--wang-text);
+}
+html[data-wang-theme="dark"]
+  :is(
+    .wang-form-item input,
+    .wang-form-item textarea,
+    .wang-form-item select,
+    .wang-studio-panel textarea,
+    .wang-studio-controls input[type="number"],
+    .wang-studio-layer-label select,
+    .wang-app-setting-row select,
+    .wang-admin-toolbar input,
+    .wang-ai-box textarea
+  ) {
+  color: var(--wang-text);
+  background: #1d1729;
+  border-color: var(--wang-border);
+}
+html[data-wang-theme="dark"] .wang-library-search input {
+  color: var(--wang-text);
+}
+html[data-wang-theme="dark"] .wang-auth-card input[aria-invalid="true"] {
+  border-color: #ea8fa4;
+}
+html[data-wang-theme="dark"] :is(.wang-ai-note, #wang-ai-status, .wang-studio-panel p) {
+  color: var(--wang-text-2);
+}
+html[data-wang-theme="dark"] :is(.wang-download-main fieldset, .wang-work-actions, .wang-studio-tabs) {
+  border-color: var(--wang-border);
+}
+html[data-wang-theme="dark"] .wang-download-main a {
+  color: var(--wang-purple);
+}
+html[data-wang-theme="dark"] .wang-class-index-page {
+  --paper: #201a2c;
+  --ink: #f3ecf9;
+  --muted: #c5b8d5;
+  --line: #483d56;
+  color: var(--ink);
+  background-image: radial-gradient(#352d44 0.65px, transparent 0.65px);
+}
+html[data-wang-theme="dark"]
+  .wang-class-index-page
+  :is(.wang-lesson:hover, .wang-site-link, .wang-prompt blockquote) {
+  background: var(--wang-chip);
+}
+html[data-wang-theme="dark"] .wang-class-index-page .wang-art-label {
+  color: #28203a;
+}
+
+/* 用户主动开启减少动效时的覆盖规则 */
+html[data-wang-reduced-motion="true"],
+html[data-wang-reduced-motion="true"] :where(*, *::before, *::after) {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

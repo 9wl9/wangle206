@@ -1,0 +1,133 @@
+/* 姓名：王乐 学号：24002120206 日期：2026-12-13 — 登录、注册、通用表单与操作按钮 */
+
+/* 登录与注册 */
+.wang-auth-wrap {
+  padding: 28px 20px;
+  min-height: 70vh;
+}
+.wang-auth-card {
+  max-width: 480px;
+  margin: auto;
+  background: #fff;
+  padding: 26px 22px;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px #3825640a;
+}
+.wang-auth-card h1 {
+  font-size: 27px;
+  margin: 8px 0 14px;
+}
+.wang-auth-card form {
+  margin-top: 24px;
+}
+.wang-auth-card input[aria-invalid="true"] {
+  border-color: #aa263b;
+}
+
+/* 社交账号入口 */
+.wang-social-auth {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--wang-border);
+}
+.wang-social-auth h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  text-align: center;
+}
+.wang-social-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.wang-social-button {
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 1px solid var(--wang-border);
+  border-radius: 11px;
+  background: var(--wang-white);
+  color: var(--wang-text);
+  font-size: 14px;
+  font-weight: 650;
+}
+.wang-social-button:hover {
+  background: var(--wang-purple-light);
+}
+.wang-social-status {
+  margin: 8px 0 0;
+  color: var(--wang-text-2);
+  font-size: 13px;
+}
+.wang-social-status:empty {
+  display: none;
+}
+
+/* 表单控件 */
+.wang-form-item {
+  margin: 0 0 18px;
+}
+.wang-form-item label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.wang-form-item input,
+.wang-form-item textarea,
+.wang-form-item select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  min-height: 46px;
+  border: 1px solid #d9d9e2;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  color: var(--wang-text);
+}
+.wang-form-item input:focus,
+.wang-form-item textarea:focus,
+.wang-form-item select:focus {
+  outline: 2px solid #b9a0f4;
+  outline-offset: 2px;
+}
+.wang-form-item small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--wang-text-3);
+}
+
+/* 操作按钮 */
+.wang-btn,
+.wang-auth-card button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  min-height: 44px;
+  background: var(--wang-purple);
+  color: #fff;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.wang-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid #d9cdf8;
+  background: #fff;
+  color: var(--wang-purple);
+  border-radius: 12px;
+}
+.wang-auth-card button[type="submit"] {
+  width: 100%;
+}
+.wang-auth-switch {
+  color: var(--wang-purple);
+  text-align: center;
+  margin-top: 14px;
+}

@@ -1,6 +1,6 @@
 # Canva 课程项目后端接口
 
-姓名：王乐　学号：24002120206　更新日期：2026-12-09
+姓名：王乐　学号：24002120206　更新日期：2026-12-13
 
 运行环境 Node.js 24 或更新版本；仅使用 Node 自带的 http、fs、crypto、sqlite 等模块，无需安装 npm 依赖。在项目根目录执行 `npm start`，端口固定8206，不接受PORT覆盖，不自动递增。默认数据库为 `backend/data/wang-canva.sqlite`，首次运行自动执行 schema.sql 和 seed.js。可使用 WANG_DB_PATH 指定隔离测试数据库。
 
@@ -11,6 +11,12 @@
 登录、注册返回 `data={token,user:{id,username,name,role}}`。浏览器请求使用 HttpOnly 会话 Cookie。外部 API 客户端可使用 `Authorization: Bearer token`。token 有效 7 天，服务端仅保存其 SHA-256 摘要。密码使用随机盐和 scrypt 散列。此课堂项目首次本地初始化时，第一个注册账号成为管理员，后续均为普通用户；公开部署前必须先在受控本地环境注册管理员。
 
 列表响应为 `data={items,total,page,size}`，详情、创建、修改为 `data={item}`，删除为 data=null。列表支持 `q` 搜索、`page` 正整数、`size` 1–100（默认20）。模板、素材和作品列表另支持 `category`。分类列表可用 `type=template|asset|all`。
+
+## 首页模板
+
+`GET /api/templates?page=1&size=100&sort=recent&view=card` 需要登录。仅返回已发布模板。最近修改的记录在前，同一时间按后入库的记录优先。卡片视图从 SQLite 选择展示字段，返回 `id`、`title`、`subtitle`、`image`、`alt`、`category` 和 `categoryLabel`。不传 `view=card` 时保留原有列表字段，详情与后台接口不受影响。
+
+请求从 `routes/api.js` 进入 `controllers/catalog.js`，再由 `services/catalog.js` 校验和整理字段，`models/catalog.js` 执行参数化 SQL。
 
 ## 接口清单
 
@@ -53,7 +59,7 @@
 
 种子位于backend/seed-data，初始化后含41模板、10素材、10分类；不内置登录用户、密码或token。删除运行数据库后重启会重新建表和种子。表均以wang_开头。SQL值通过参数绑定，资源类型与可写字段由服务端白名单控制。
 
-静态根为frontend，只允许HTML、css/*.css、js/*.js、images下图片及admin中的HTML/CSS/JS；seed-data不公开。backend目录、SQLite数据库、.env、.git、server.js均不允许HTTP下载。数据库文件和环境文件不得放入交付压缩包；只交付schema、seed及示例环境配置。
+静态根为frontend，只开放 HTML、本地样式、前台功能脚本、图片及 admin 资源。`js/offline/` 仅限直开模式；seed-data不公开。backend目录、SQLite数据库、.env、.git、server.js均不允许HTTP下载。数据库文件和环境文件不得放入交付压缩包；只交付schema、seed及示例环境配置。
 
 
 ## 登录访问规则（2026-12-09）
