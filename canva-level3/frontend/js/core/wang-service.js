@@ -1,7 +1,7 @@
 /* 姓名：王乐 学号：24002120206 日期：2026-12-10 — REST 与文件直开时的本地数据服务 */
 (() => {
   const wangServerMode = document.documentElement.dataset.wangRuntime === 'server';
-  const wangFileMode = location.protocol === 'file:' && !wangServerMode;
+  const wangFileMode = !wangServerMode;
   const wangStartHint = '请从 http://127.0.0.1:8206/ 访问项目。';
   const wangServiceScript = document.currentScript.src;
   const wangOfflineScripts = new Map();

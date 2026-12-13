@@ -5,7 +5,7 @@
   const wangNext = /^[a-z-]+\.html$/.test(wangPage) ? wangPage : 'index.html';
   const wangAdminPage = /\/admin\/(?:manage\.html)?$/.test(location.pathname);
   const wangPublicPage = /^(login|register)\.html$/.test(wangPage);
-  window.wangLocalAccountMode = location.protocol === 'file:';
+  window.wangLocalAccountMode = location.protocol === 'file:' || wangRoot.dataset.wangRuntime !== 'server';
   let wangRedirecting = false;
 
   // 登录后恢复当前页面及模板、作品等查询参数。

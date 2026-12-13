@@ -1,6 +1,6 @@
 /* 姓名：王乐 学号：24002120206 日期：2026-12-10 — 文件直开的公开目录和本地作品 */
 (() => {
-  if (location.protocol !== 'file:') return;
+  if (!window.wangLocalAccountMode) return;
 
   const wangDatabaseName = `inspiration-studio-designs:${new URL('.', location.href).href}`;
   let wangDatabase;
